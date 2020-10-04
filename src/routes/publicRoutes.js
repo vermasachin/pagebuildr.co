@@ -1,0 +1,15 @@
+import React from 'react'
+import PublicLayout from '../components/layouts/PublicLayout'
+
+export default [
+  {
+    path: '/start',
+    component: React.lazy(() => import('../pages/Start')),
+    layout: PublicLayout,
+  },
+  {
+    path: '/preview',
+    component: React.lazy(() => import('../components/Preview')),
+    layout: PublicLayout,
+  },
+]
