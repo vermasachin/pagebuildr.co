@@ -1,5 +1,5 @@
 import React, {createContext, useContext} from 'react'
-import {Switch} from 'react-router-dom'
+import {Redirect, Switch} from 'react-router-dom'
 import routes from '../routes'
 import PublicRoute from './routes/PublicRoute'
 import {TemplateDataProvider} from '../shared/context/TemplateDataContext'
@@ -25,6 +25,7 @@ export default function App() {
             />
           )
         })}
+        <Redirect to="/preview" />
       </Switch>
     </TemplateDataProvider>
   )

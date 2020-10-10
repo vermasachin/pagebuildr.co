@@ -79,10 +79,11 @@ export default function Start() {
             </div>
           </div>
         </div>
-        <div className="page-wrapper w-2/3 mb-4 bg-gray-300">
-          <IFrame title="preview">
+        <div id="render" className="page-wrapper w-2/3 mb-4 bg-gray-300">
+          <IFrame title="preview" id="preview">
             <Preview />
           </IFrame>
+          {/* <iframe src="/preview" /> */}
         </div>
       </div>
     </>

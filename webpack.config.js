@@ -1,6 +1,7 @@
 const path = require('path')
 const HTMLWebpackPlugin = require('html-webpack-plugin')
 const ReactRefreshPlugin = require('@pmmmwh/react-refresh-webpack-plugin')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
 module.exports = env => {
   const isDevelopment = env.NODE_ENV !== 'production'
@@ -27,7 +28,10 @@ module.exports = env => {
           exclude: /node_modules/,
           use: 'babel-loader',
         },
-        {test: /\.css$/i, use: ['style-loader', 'css-loader']},
+        {
+          test: /\.css$/i,
+          use: [MiniCssExtractPlugin.loader, 'css-loader'],
+        },
         {
           test: /\.(png|jpe?g|gif|svg)$/i,
           use: [
@@ -43,16 +47,17 @@ module.exports = env => {
       new HTMLWebpackPlugin({
         template: 'public/index.html',
       }),
+      new MiniCssExtractPlugin(),
     ].filter(Boolean),
     devServer: {
       hot: true,
-      port: 4000,
-      // host: '0.0.0.0',
-      // public: '192.168.1.3:5000',
+      port: 5000,
+      host: '0.0.0.0',
+      public: '192.168.1.3:5000',
       historyApiFallback: {
         disableDotRule: true,
       },
-      // disableHostCheck: true,
+      disableHostCheck: true,
     },
   }
 }
