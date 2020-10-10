@@ -1,6 +1,7 @@
 import React, {useContext, useEffect, useState} from 'react'
 import {createPortal} from 'react-dom'
 import {TemplateDataContext} from '../shared/context/TemplateDataContext'
+import Preview from './Preview'
 
 export const IFrame = ({children, head, ...props}) => {
   const [contentRef, setContentRef] = useState(null)
@@ -25,7 +26,7 @@ export const IFrame = ({children, head, ...props}) => {
           />,
           headNode,
         )}
-      {mountNode && createPortal(children, mountNode)}
+      {mountNode && createPortal(<Preview />, mountNode)}
     </iframe>
   )
 }

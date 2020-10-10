@@ -2,7 +2,7 @@ import React, {useContext} from 'react'
 import ReactDOMServer from 'react-dom/server'
 import './start.css'
 import {TemplateDataContext} from '../shared/context/TemplateDataContext'
-import Preview from '../components/Preview'
+// import Preview from '../components/Preview'
 import {IFrame} from '../components/IFrame'
 
 const appHtml = ReactDOMServer.renderToStaticMarkup(
@@ -10,7 +10,7 @@ const appHtml = ReactDOMServer.renderToStaticMarkup(
     <head>
       <title>Test</title>
     </head>
-    <Preview />
+    {/* <Preview /> */}
   </html>,
 )
 
@@ -81,7 +81,7 @@ export default function Start() {
         </div>
         <div id="render" className="page-wrapper w-2/3 mb-4 bg-gray-300">
           <IFrame title="preview" id="preview">
-            <Preview />
+            {/* <Preview /> */}
           </IFrame>
           {/* <iframe src="/preview" /> */}
         </div>
