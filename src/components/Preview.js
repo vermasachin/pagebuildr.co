@@ -1,46 +1,37 @@
 import React, {useContext} from 'react'
 import {TemplateDataContext} from '../shared/context/TemplateDataContext'
-import './normalize.css'
-import './preview.css'
 
-export default function Preview() {
+import template1 from './template1'
+
+export default function Preview({handleClick}) {
   const [templateData, setTemplateData] = useContext(TemplateDataContext)
 
   if (!templateData) return null
 
-  const {heroTitle, heroText} = templateData
+  const {site, hero} = templateData
 
-  // const iframe = document.getElementById('render')
-  // const iframeDocument = iframe?.contentWindow.document
-
-  // var link = document.createElement('link')
-  // link.id = 'cssId'
-  // link.rel = 'stylesheet'
-  // link.type = 'text/css'
-  // link.href = 'template1.css'
-  // link.media = 'all'
-  // iframeDocument?.head?.appendChild(link)
-
-
-  // console.log('ereadsdas', iframeDocument?.head)
+  const css = `button {background: ${site?.primaryColor}};`
 
   return (
     <>
+      {site?.template === 'template-1' && <style>{template1}</style>}
+      {site?.template === 'template-1' && <style>{css}</style>}
       <main className="container">
-        <header id="header">
+        <header id="header" onClick={e => handleClick(e, 'header')}>
           <nav id="header-nav">
             <a id="header-logo" className="header__logo" href="/">
               My Site
             </a>
           </nav>
         </header>
-        <section id="hero" className="hero row">
+        <section
+          id="hero"
+          className="hero row"
+          onClick={e => handleClick(e, 'hero')}
+        >
           <div className="col-half">
-            <h1 className="heading">The best messaging app for your phone</h1>
-            <p className="subheading">
-              Keep connected with your friends all the time. Send messages
-              across platforms.
-            </p>
+            <h1 className="heading">{hero?.heading}</h1>
+            <p className="subheading">{hero?.description}</p>
             <div className="email-capture d-flex">
               <form>
                 <input
@@ -48,13 +39,12 @@ export default function Preview() {
                   placeholder="johndoe@example.com"
                   required
                 />
-                <button type="submit">Submit</button>
+                <button type="submit">{hero?.button}</button>
               </form>
             </div>
           </div>
           <div className="col-half">
-            <img src="https://svgur.com/i/QPJ.svg" />
-            <img src="/test.jpg" />
+            <img src={hero?.image} />
           </div>
         </section>
         <section id="features" className="features">

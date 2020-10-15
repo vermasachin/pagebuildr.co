@@ -1,0 +1,51 @@
+TODO
+
+[ ] Decide JSON Schema for template 1
+[ ] Generate a landing page from JSON config (content, sections, colors and fonts)
+[ ] Figure out a way to insert css into iFrame of preview.
+
+
+JSON structure:
+Template 1:
+
+{
+    site: {
+        title: '',
+        description: '',
+        logo: '',
+        subdomain: '',
+        fonts: {
+            heading: '',
+            text: ''
+        },
+        colors: {
+            primary: ''
+        }
+    }
+    hero: {
+        heading: '',
+        description: '',
+    },
+    features: {
+        [
+            {
+            heading: '',
+            description: '',
+            image: ''
+            }
+        ]
+    },
+    faqs: {
+        title: ''
+        [
+            {
+            question: '',
+            answer: ''
+            }
+        ]
+    },
+    cta: {
+        heading: '',
+        description: ''
+    }
+}
