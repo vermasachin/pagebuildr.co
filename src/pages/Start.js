@@ -159,8 +159,10 @@ export default function Start() {
             <div className="h-64">test</div>
           </div>
         </div>
-        <div id="render" className="sticky top-0 page-wrapper w-2/3 mb-4 bg-gray-300">
-        <div id="render" className="sticky top-0 page-wrapper w-2/3 mb-4 bg-gray-300">
+        <div
+          id="render"
+          className="sticky top-0 page-wrapper w-2/3 mb-4 bg-gray-300"
+        >
           <IFrame title="preview" id="preview" handleClick={handleSectionClick}>
             {/* <Preview /> */}
           </IFrame>
