@@ -25,6 +25,10 @@ section {
   padding: 4rem 0;
 }
 
+.text-center {
+  text-align: center;
+}
+
 input {
   border: 1px solid #e6e6e6;
   border-radius: 4px;
@@ -37,11 +41,7 @@ button {
   color: white;
   padding: 12px 24px;
   border-radius: 4px;
-  box-shadow: 0 4px 10px rgba(50, 50, 92, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-button:hover {
-  box-shadow: 0 6px 12px rgba(50, 50, 92, 0.2), 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
 }
 
 img {
@@ -64,6 +64,19 @@ img {
   margin-right: -15px;
   margin-left: -15px;
   flex-direction: row;
+}
+
+.col {
+  -ms-flex-preferred-size: 0;
+  flex-basis: 100%;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  padding: 36px;
+  max-width: 100%;
+}
+
+.p-0 {
+  padding: 0
 }
 
 .col-half {

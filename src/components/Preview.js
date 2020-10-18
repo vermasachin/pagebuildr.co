@@ -1,26 +1,38 @@
-import React, {useContext} from 'react'
+import React, {useContext, useEffect} from 'react'
 import {TemplateDataContext} from '../shared/context/TemplateDataContext'
-
 import template1 from './template1'
 
 export default function Preview({handleClick}) {
-  const [templateData, setTemplateData] = useContext(TemplateDataContext)
+  const [templateData] = useContext(TemplateDataContext)
 
   if (!templateData) return null
 
-  const {site, hero} = templateData
+  const {site, hero, features, cta} = templateData
 
   const css = `button {background: ${site?.primaryColor}};`
+
+  let buttonCss = `button:hover {box-shadow: inset 0 0 0 99999px rgba(,0,0,0,0.2);}`
+
+  if (site?.buttonType === 'shadow') {
+    buttonCss = `button {box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)} 
+                 button:hover {box-shadow: 0 6px 12px rgba(50, 50, 92, 0.2), 0 4px 6px rgba(0, 0, 0, 0.1);}
+    ;`
+  }
+  if (site?.buttonType === 'round') {
+    buttonCss = `button {border-radius: 24px}
+                 button:hover {box-shadow: inset 0 0 0 99999px rgba(0,0,0,0.2);}`
+  }
 
   return (
     <>
       {site?.template === 'template-1' && <style>{template1}</style>}
       {site?.template === 'template-1' && <style>{css}</style>}
+      {buttonCss && <style>{buttonCss}</style>}
       <main className="container">
         <header id="header" onClick={e => handleClick(e, 'header')}>
           <nav id="header-nav">
             <a id="header-logo" className="header__logo" href="/">
-              My Site
+              {site?.name}
             </a>
           </nav>
         </header>
@@ -39,16 +51,33 @@ export default function Preview({handleClick}) {
                   placeholder="johndoe@example.com"
                   required
                 />
-                <button type="submit">{hero?.button}</button>
+                <button
+                  type="submit"
+                  style={{
+                    color: site?.buttonTheme === 'dark' ? '#4a5568' : '#ffffff',
+                  }}
+                >
+                  {hero?.button}
+                </button>
               </form>
             </div>
           </div>
           <div className="col-half">
-            <img src={hero?.image} />
+            {hero?.imageType === 'unDraw' && (
+              <img src={`/static/images/undraw/${hero?.image}`} />
+            )}
+            {hero?.imageType === 'url' && <img src={hero?.image} />}
           </div>
         </section>
-        <section id="features" className="features">
+        <section
+          id="features"
+          className="features"
+          onClick={e => handleClick(e, 'features')}
+        >
           <div className="feature row">
+            <div className="col p-0">
+              <h2 className="heading text-center">{features?.heading}</h2>
+            </div>
             <div className="col-half">
               <h2 className="heading">Higher deliverability</h2>
               <p className="subheading">
@@ -119,7 +148,14 @@ export default function Preview({handleClick}) {
           </p>
           <form>
             <input type="email" placeholder="johndoe@example.com" required />
-            <button type="submit">Submit</button>
+            <button
+              type="submit"
+              style={{
+                color: site?.buttonTheme === 'dark' ? '#4a5568' : '#ffffff',
+              }}
+            >
+              {cta?.button}
+            </button>
           </form>
         </section>
       </main>

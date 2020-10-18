@@ -7,6 +7,7 @@ const initialValue = {
   site: {
     version: '0.0.1',
     template: 'template-1',
+    name: 'My Site',
     title: '',
     description: '',
     logo: '',
@@ -14,16 +15,20 @@ const initialValue = {
     headingFont: '',
     textFont: '',
     primaryColor: '#7661ee',
+    buttonType: 'simple', // simple || shadow || round
+    buttonTheme: 'light',
   },
 
   hero: {
     heading: 'The best messaging app for your phone',
     description:
       'Keep connected with your friends all the time. Send messages across platforms.',
-    image: 'https://svgur.com/i/QPJ.svg',
+    image: '',
+    imageType: 'unDraw',
     button: 'Submit',
   },
   features: {
+    heading: 'Why customers prefer our app',
     data: [
       {
         heading: 'Higher deliverability',

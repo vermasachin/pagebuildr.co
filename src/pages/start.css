@@ -14,3 +14,13 @@ iframe {
   width: 100%;
   height: 100%;
 }
+
+.toggle-checkbox:checked {
+  right: 0;
+  border-color: #68d391;
+  transition: 0.4s;
+}
+.toggle-checkbox:checked + .toggle-label {
+  background-color: #68d391;
+  transition: 0.4s;
+}

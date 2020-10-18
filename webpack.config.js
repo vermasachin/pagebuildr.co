@@ -2,9 +2,10 @@ const path = require('path')
 const HTMLWebpackPlugin = require('html-webpack-plugin')
 const ReactRefreshPlugin = require('@pmmmwh/react-refresh-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const CopyWebpackPlugin = require('copy-webpack-plugin')
 
 module.exports = env => {
-  const isDevelopment = env.NODE_ENV !== 'production'
+  const isDevelopment = env && env.NODE_ENV !== 'production'
 
   return {
     mode: isDevelopment ? 'development' : 'production',
@@ -12,7 +13,7 @@ module.exports = env => {
     output: {
       path: path.resolve(__dirname, 'dist'),
       filename: 'index_bundle.js',
-      publicPath: '/',
+      // publicPath: '/',
     },
     resolve: {
       alias: {
@@ -48,6 +49,9 @@ module.exports = env => {
         template: 'public/index.html',
       }),
       new MiniCssExtractPlugin(),
+      new CopyWebpackPlugin({
+        patterns: [{from: 'public/static', to: 'static'}],
+      }),
     ].filter(Boolean),
     devServer: {
       hot: true,

@@ -1,30 +1,70 @@
-import React, {useContext, useRef} from 'react'
-import ReactDOMServer from 'react-dom/server'
+import React, {useContext, useEffect, useRef, useState} from 'react'
+import undraw from '../data/undraw'
+import {renderToString} from 'react-dom/server'
 import './start.css'
-import {TemplateDataContext} from '../shared/context/TemplateDataContext'
-// import Preview from '../components/Preview'
+import {
+  TemplateDataProvider,
+  TemplateDataContext,
+} from '../shared/context/TemplateDataContext'
+import Preview from '../components/Preview'
 import {IFrame} from '../components/IFrame'
-
-const appHtml = ReactDOMServer.renderToStaticMarkup(
-  <html>
-    <head>
-      <title>Test</title>
-    </head>
-    {/* <Preview /> */}
-  </html>,
-)
 
 export default function Start() {
   const [templateData, setTemplateData] = useContext(TemplateDataContext)
 
-  const {site, hero} = templateData
+  const {site, hero, features} = templateData
 
-  const scrollToRef = ref => window.scrollTo(0, ref.current.offsetTop)
+  useEffect(() => {
+    if (!hero?.image) {
+      updateHeroImage()
+    }
+  }, [])
+
+  const appHtml = renderToString(
+    <TemplateDataProvider>
+      <html>
+        <Preview />
+      </html>
+    </TemplateDataProvider>,
+  )
+
+  // console.log('appp1', appHtml)
+
+  // Smooth scroll on the left editing panel to the respective input fields section, when a component in clicked
+  const scrollToRef = ref =>
+    window.scrollTo({
+      top: ref.current.offsetTop,
+      behavior: 'smooth',
+    })
 
   const handleHero = e => {
+    let imageType = 'unDraw'
+    if (e.target.name === 'image') {
+      imageType = 'url'
+    }
     setTemplateData({
       ...templateData,
-      hero: {...templateData.hero, [e.target.name]: e.target.value},
+      hero: {...templateData.hero, [e.target.name]: e.target.value, imageType},
+    })
+  }
+
+  const handleFeatures = e => {
+    setTemplateData({
+      ...templateData,
+      features: {
+        ...templateData.features,
+        [e.target.name]: e.target.value,
+      },
+    })
+  }
+
+  const handlebuttonThemeToggle = e => {
+    const theme = e.target.checked ? 'light' : 'dark'
+
+    console.log('theme', e.target.checked)
+    setTemplateData({
+      ...templateData,
+      site: {...templateData.site, buttonTheme: theme},
     })
   }
 
@@ -36,76 +76,212 @@ export default function Start() {
   }
 
   const handleSectionClick = (e, sectionName) => {
+    // Disabling any links or onclick handlers on the page
     e.preventDefault()
+
     if (sectionName === 'header') {
       scrollToRef(siteSettingRef)
     } else if (sectionName === 'hero') {
       scrollToRef(heroRef)
+    } else if (sectionName === 'features') {
+      scrollToRef(featuresRef)
     }
   }
+
+  const updateHeroImage = () => {
+    const random = Math.floor(Math.random() * Math.floor(undraw.length - 1))
+    setTemplateData({
+      ...templateData,
+      hero: {...templateData.hero, image: undraw[random], imageType: 'unDraw'},
+    })
+  }
+
+  const chooseButtonStyle = (e, name) => {
+    e.preventDefault()
+
+    setTemplateData({
+      ...templateData,
+      site: {...templateData.site, buttonType: name},
+    })
+  }
+
   // TODO sync this to localstate, so that preview inside the iframe can use it..
+
+  // Refs of different sections on the page.
   const siteSettingRef = useRef(null)
   const heroRef = useRef(null)
+  const featuresRef = useRef(null)
 
   return (
     <>
       <div className="flex flex-wrap">
-        <div className="w-1/3 mb-4 p-6 flex flex-col items-center">
-          <div className="w-full rounded overflow-hidden shadow-lg px-6 py-4">
+        <div className="w-1/4 mb-4 flex flex-col items-center bg-gray-900 text-white">
+          <div className="w-full rounded overflow-hidden shadow-lg p-6">
             <div className="flex flex-col items-center">
-              <h1 className="text-3xl text-center">Generate your Page</h1>
-              <p className="text-center">
-                Enter the details of your page below.
+              <h1 className="text-2xl tracking-wide font-bold text-center">
+                Create your site
+              </h1>
+              <p className="text-center text-sm">
+                Enter the details of your site below.
               </p>
               <form className="w-full rounded pt-6 pb-8 mb-4">
                 <h3
-                  className="block text-gray-600 font-bold text-xl mb-2 py-2"
+                  className="block text-gray-200 font-bold text-xl mb-2 py-2"
                   ref={siteSettingRef}
                 >
                   Site Settings
                 </h3>
                 <div className="mb-4">
                   <label
-                    className="block text-gray-500 font-semibold mb-1 mt-2"
+                    className="block text-gray-200 font-semibold mb-1 mt-2"
                     htmlFor="inline-full-name"
                   >
-                    Main Color
+                    Site Name
                   </label>
                   <input
-                    className="w-24 h-10 appearance-none border-2 border-gray-300 rounded py-1 px-2 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                    id="main-color"
-                    type="color"
-                    value={site?.primaryColor}
-                    placeholder="Main Color"
-                    name="primaryColor"
+                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                    id="site-name"
+                    type="text"
+                    value={site?.name}
+                    placeholder="Site Name"
+                    name="name"
                     onChange={handleSiteSettings}
                   />
+                  <div className="flex flex-wrap items-start justify-between">
+                    <div>
+                      <label
+                        className="block text-gray-200 font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
+                      >
+                        Main Color
+                      </label>
+                      <input
+                        className="w-32 h-10 appearance-none rounded px-2 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="main-color"
+                        type="color"
+                        value={site?.primaryColor}
+                        placeholder="Main Color"
+                        name="primaryColor"
+                        onChange={handleSiteSettings}
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="buttonLightToggle"
+                        className="block text-gray-200 font-semibold mb-1 mt-2"
+                      >
+                        Button Text Color
+                      </label>
+                      <div className="w-12 relative inline-block my-2 align-middle select-none transition duration-200 ease-in">
+                        <input
+                          type="checkbox"
+                          name="toggle"
+                          id="toggle"
+                          className="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"
+                          checked={site?.buttonTheme === 'light'}
+                          onChange={handlebuttonThemeToggle}
+                        />
+                        <label
+                          htmlFor="toggle"
+                          className="toggle-label w-12 block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"
+                        ></label>
+                      </div>
+                      <label className="inline-block text-gray-200 font-semibold mx-2 my-1">
+                        {site?.buttonTheme === 'light' ? 'Light' : 'Dark'}
+                      </label>
+                    </div>
+                  </div>
+                  <label
+                    className="block text-gray-200 font-semibold mb-1 mt-2"
+                    htmlFor="inline-full-name"
+                  >
+                    Button Style
+                  </label>
+                  <div className="flex flex-wrap justify-between bg-white py-4 px-2 rounded ">
+                    <div
+                      className={`${
+                        site?.buttonType === 'simple'
+                          ? 'border-green-500 border-4 py-1 px-3'
+                          : 'border-gray-500 border-1 py-2 px-4'
+                      } rounded cursor-pointer my-4`}
+                      onClick={e => chooseButtonStyle(e, 'simple')}
+                    >
+                      <button
+                        style={{background: site?.primaryColor}}
+                        className={`${
+                          site?.buttonTheme === 'dark'
+                            ? 'text-gray-700'
+                            : 'text-white'
+                        } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none`}
+                      >
+                        Simple
+                      </button>
+                    </div>
+                    <div
+                      className={`${
+                        site?.buttonType === 'shadow'
+                          ? 'border-green-500 border-4 py-1 px-3'
+                          : 'border-gray-500 border-1 py-2 px-4'
+                      } rounded cursor-pointer my-4`}
+                      onClick={e => chooseButtonStyle(e, 'shadow')}
+                    >
+                      <button
+                        style={{background: site?.primaryColor}}
+                        className={`${
+                          site?.buttonTheme === 'dark'
+                            ? 'text-gray-700'
+                            : 'text-white'
+                        } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded shadow-lg focus:outline-none`}
+                      >
+                        Shadow
+                      </button>
+                    </div>
+                    <div
+                      className={`${
+                        site?.buttonType === 'round'
+                          ? 'border-green-500 border-4 py-1 px-3'
+                          : 'border-gray-500 border-1 py-2 px-4'
+                      } rounded cursor-pointer my-4`}
+                      onClick={e => chooseButtonStyle(e, 'round')}
+                    >
+                      <button
+                        style={{background: site?.primaryColor}}
+                        className={`${
+                          site?.buttonTheme === 'dark'
+                            ? 'text-gray-700'
+                            : 'text-white'
+                        } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full focus:outline-none`}
+                      >
+                        Round
+                      </button>
+                    </div>
+                  </div>
                 </div>
                 <h3
-                  className="block text-gray-600 font-bold text-xl mb-2 py-2"
+                  className="block text-gray-200 font-bold text-xl mb-2 py-2"
                   ref={heroRef}
                 >
                   Hero Area
                 </h3>
                 <div className="mb-4">
                   <label
-                    className="block text-gray-500 font-semibold mb-1 mt-2"
+                    className="block text-gray-200 font-semibold mb-1 mt-2"
                     htmlFor="inline-full-name"
                   >
-                    Hero Title
+                    Hero Heading
                   </label>
                   <textarea
                     className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
                     id="inline-full-name"
                     type="text"
                     value={hero?.heading}
-                    placeholder="Hero Title"
+                    placeholder="Hero Heading"
                     name="heading"
                     onChange={handleHero}
                     rows="1"
                   />
                   <label
-                    className="block text-gray-500 font-semibold mb-1 mt-2"
+                    className="block text-gray-200 font-semibold mb-1 mt-2"
                     htmlFor="inline-full-name"
                   >
                     Hero Description
@@ -118,37 +294,90 @@ export default function Start() {
                     placeholder="Hero Description"
                     name="description"
                     onChange={handleHero}
-                    rows="3"
+                    rows="4"
                   />
+                  <div className="flex flex-wrap items-start justify-between">
+                    <label
+                      className="block text-gray-200 font-semibold mb-1 mt-2"
+                      htmlFor="inline-full-name"
+                    >
+                      Button Text
+                    </label>
+                    <input
+                      className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                      id="inline-full-name"
+                      type="text"
+                      value={hero?.button}
+                      placeholder="Hero Button Text"
+                      name="button"
+                      onChange={handleHero}
+                    />
+                  </div>
                   <label
-                    className="block text-gray-500 font-semibold mb-1 mt-2"
+                    className="block text-gray-200 font-semibold mb-1 mt-2"
                     htmlFor="inline-full-name"
                   >
-                    Button Text
+                    Hero Image URL
                   </label>
                   <input
                     className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
                     id="inline-full-name"
                     type="text"
-                    value={hero?.button}
-                    placeholder="Hero Description"
-                    name="button"
-                    onChange={handleHero}
-                  />
-                  <label
-                    className="block text-gray-500 font-semibold mb-1 mt-2"
-                    htmlFor="inline-full-name"
-                  >
-                    Image URL
-                  </label>
-                  <input
-                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                    id="inline-full-name"
-                    type="text"
-                    value={hero?.image}
-                    placeholder="Hero Description"
+                    value={hero?.imageType === 'url' ? hero?.image : ''}
+                    placeholder="Hero Image URL"
                     name="image"
                     onChange={handleHero}
+                  />
+                  <p className="text-gray-400 text-xs italic">
+                    Get{' '}
+                    <a
+                      href="https://undraw.co/illustrations"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-purple-400"
+                    >
+                      free illustrations
+                    </a>{' '}
+                    or{' '}
+                    <a
+                      href="https://unsplash.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-purple-400"
+                    >
+                      free images
+                    </a>
+                    .
+                  </p>
+                  <p
+                    className="cursor-pointer text-right text-xs font-bold text-purple-400 pb-2 mb-2"
+                    onClick={updateHeroImage}
+                  >
+                    Randomize illustration
+                  </p>
+                </div>
+                <h3
+                  className="block text-gray-200 font-bold text-xl mb-2 py-2"
+                  ref={featuresRef}
+                >
+                  Features
+                </h3>
+                <div className="mb-4">
+                  <label
+                    className="block text-gray-200 font-semibold mb-1 mt-2"
+                    htmlFor="inline-full-name"
+                  >
+                    Features Title
+                  </label>
+                  <textarea
+                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                    id="inline-full-name"
+                    type="text"
+                    value={features?.heading}
+                    placeholder="Features Heading"
+                    name="heading"
+                    onChange={handleFeatures}
+                    rows="1"
                   />
                 </div>
               </form>
@@ -161,7 +390,7 @@ export default function Start() {
         </div>
         <div
           id="render"
-          className="sticky top-0 page-wrapper w-2/3 mb-4 bg-gray-300"
+          className="sticky top-0 page-wrapper w-3/4 bg-gray-300"
         >
           <IFrame title="preview" id="preview" handleClick={handleSectionClick}>
             {/* <Preview /> */}
