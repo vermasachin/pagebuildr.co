@@ -11,7 +11,7 @@ export default function Preview({handleClick}) {
 
   const css = `button {background: ${site?.primaryColor}};`
 
-  let buttonCss = `button:hover {box-shadow: inset 0 0 0 99999px rgba(,0,0,0,0.2);}`
+  let buttonCss = `button:hover {box-shadow: inset 0 0 0 99999px rgba(0,0,0,0.2);}`
 
   if (site?.buttonType === 'shadow') {
     buttonCss = `button {box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)} 
@@ -74,34 +74,35 @@ export default function Preview({handleClick}) {
           className="features"
           onClick={e => handleClick(e, 'features')}
         >
-          <div className="feature row">
-            <div className="col p-0">
-              <h2 className="heading text-center">{features?.heading}</h2>
-            </div>
-            <div className="col-half">
-              <h2 className="heading">Higher deliverability</h2>
-              <p className="subheading">
-                With our services, rates of delivery are higest in the industry.
-                99.95% messages get delivered within 300 milliseconds.
-              </p>
-            </div>
-            <div className="col-half">
-              <img src="https://svgur.com/i/QQ3.svg" />
-            </div>
-          </div>
-          <div className="feature row">
-            <div className="col-half">
-              <img src="https://svgur.com/i/QR1.svg" />
-            </div>
-            <div className="col-half">
-              <h2 className="heading">Status receipts</h2>
-              <p className="subheading">
-                With sent receipts and read receipts, we make sure that you are
-                up to date with the status of the individual messages.
-              </p>
-            </div>
-          </div>
-          <div className="feature row">
+          {features?.data &&
+            features.data.map((feature, index) => {
+              if (index % 2 === 0) {
+                return (
+                  <div className="feature row" key={feature.id}>
+                    <div className="col-half">
+                      <h2 className="heading">{feature?.heading}</h2>
+                      <p className="subheading">{feature?.description}</p>
+                    </div>
+                    <div className="col-half">
+                      <img src={feature?.image} />
+                    </div>
+                  </div>
+                )
+              } else {
+                return (
+                  <div className="feature row" key={feature.id}>
+                    <div className="col-half">
+                      <img src={feature?.image} />
+                    </div>
+                    <div className="col-half">
+                      <h2 className="heading">{feature?.heading}</h2>
+                      <p className="subheading">{feature?.description}</p>
+                    </div>
+                  </div>
+                )
+              }
+            })}
+          {/* <div className="feature row">
             <div className="col-half">
               <h2 className="heading">Group chats</h2>
               <p className="subheading">
@@ -112,7 +113,7 @@ export default function Preview({handleClick}) {
             <div className="col-half">
               <img src="https://svgur.com/i/QPL.svg" />
             </div>
-          </div>
+          </div> */}
         </section>
         <section id="faqs" className="faqs">
           <div>

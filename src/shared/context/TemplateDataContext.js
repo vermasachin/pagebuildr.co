@@ -31,18 +31,21 @@ const initialValue = {
     heading: 'Why customers prefer our app',
     data: [
       {
+        id: 1,
         heading: 'Higher deliverability',
         description:
           'With our services, rates of delivery are higest in the industry. 99.95% messages get delivered within 300 milliseconds.',
         image: 'https://svgur.com/i/QQ3.svg',
       },
       {
+        id: 2,
         heading: 'Status receipts',
         description:
           'With sent receipts and read receipts, we make sure that you are up to date with the status of the individual messages.',
         image: 'https://svgur.com/i/QR1.svg',
       },
       {
+        id: 3,
         heading: 'Group chats',
         description:
           'With sent receipts and read receipts, we make sure that you are up to date with the status of the individual messages.',

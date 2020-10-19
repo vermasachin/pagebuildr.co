@@ -12,4 +12,9 @@ export default [
     component: React.lazy(() => import('../components/Preview')),
     layout: PublicLayout,
   },
+  {
+    path: '/test',
+    component: React.lazy(() => import('../components/Test')),
+    layout: PublicLayout,
+  },
 ]

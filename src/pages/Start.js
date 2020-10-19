@@ -8,9 +8,13 @@ import {
 } from '../shared/context/TemplateDataContext'
 import Preview from '../components/Preview'
 import {IFrame} from '../components/IFrame'
+import ThreedotsHorizontal from '../components/shared/icons/ThreedotsHorizontal'
+import ThreedotsVertical from '../components/shared/icons/ThreedotsVertical'
+import {data} from 'autoprefixer'
 
 export default function Start() {
   const [templateData, setTemplateData] = useContext(TemplateDataContext)
+  const [activeDropdown, setActiveDropdown] = useState('')
 
   const {site, hero, features} = templateData
 
@@ -28,7 +32,7 @@ export default function Start() {
     </TemplateDataProvider>,
   )
 
-  // console.log('appp1', appHtml)
+  console.log('appp1', appHtml)
 
   // Smooth scroll on the left editing panel to the respective input fields section, when a component in clicked
   const scrollToRef = ref =>
@@ -48,12 +52,28 @@ export default function Start() {
     })
   }
 
-  const handleFeatures = e => {
+  const handleFeaturesTitle = e => {
     setTemplateData({
       ...templateData,
       features: {
         ...templateData.features,
         [e.target.name]: e.target.value,
+      },
+    })
+  }
+
+  const handleFeatures = (e, id) => {
+    setTemplateData({
+      ...templateData,
+      features: {
+        ...templateData.features,
+        data: templateData.features.data.map(data => {
+          if (data.id === id) {
+            return {...data, [e.target.name]: e.target.value}
+          } else {
+            return data
+          }
+        }),
       },
     })
   }
@@ -376,9 +396,75 @@ export default function Start() {
                     value={features?.heading}
                     placeholder="Features Heading"
                     name="heading"
-                    onChange={handleFeatures}
+                    onChange={handleFeaturesTitle}
                     rows="1"
                   />
+                </div>
+                <div>
+                  <div className="mb-4">
+                    {features?.data &&
+                      features?.data.map(feature => (
+                        <div key={feature.id}>
+                          <div className="flex justify-between mb-2 py-2">
+                            <h3 className="inline-block text-gray-200 font-bold text-md">
+                              Feature {feature?.id}
+                            </h3>
+                            <div className="relative">
+                              <button
+                                onClick={e => {
+                                  e.preventDefault()
+                                  if (activeDropdown !== feature?.id) {
+                                    setActiveDropdown(feature?.id)
+                                  } else {
+                                    setActiveDropdown('')
+                                  }
+                                }}
+                              >
+                                <ThreedotsHorizontal />
+                              </button>
+                              {activeDropdown === feature?.id && (
+                                <div className="absolute right-0 z-10 bg-white rounded shadow-lg py-2 px-4 w-48 text-gray-800 flex flex-col">
+                                  <a href="start">Test</a>
+                                  <a href="start">Test</a>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          <label
+                            className="block text-gray-200 font-semibold mb-1 mt-2"
+                            htmlFor="inline-full-name"
+                          >
+                            Feature {feature?.id} Heading
+                          </label>
+                          <textarea
+                            className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                            id="inline-full-name"
+                            type="text"
+                            value={feature?.heading}
+                            placeholder={`${feature?.id} Heading`}
+                            name="heading"
+                            onChange={e => handleFeatures(e, feature?.id)}
+                            rows="1"
+                          />
+                          <label
+                            className="block text-gray-200 font-semibold mb-1 mt-2"
+                            htmlFor="inline-full-name"
+                          >
+                            Feature {feature?.id} Description
+                          </label>
+                          <textarea
+                            className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                            id="inline-full-name"
+                            type="text"
+                            value={feature?.description}
+                            onChange={e => handleFeatures(e, feature?.id)}
+                            placeholder={`${feature?.id} Heading`}
+                            name="description"
+                            rows="4"
+                          />
+                        </div>
+                      ))}
+                  </div>
                 </div>
               </form>
             </div>
