@@ -14,7 +14,7 @@ const initialValue = {
     subdomain: '',
     headingFont: '',
     textFont: '',
-    primaryColor: '#7661ee',
+    primaryColor: '#9f7aea',
     buttonType: 'simple', // simple || shadow || round
     buttonTheme: 'light',
   },

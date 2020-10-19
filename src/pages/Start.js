@@ -11,7 +11,8 @@ import {IFrame} from '../components/IFrame'
 import ThreedotsHorizontal from '../components/shared/icons/ThreedotsHorizontal'
 import TrashIcon from '../components/shared/icons/TrashIcon'
 import {data} from 'autoprefixer'
-import Modal from '../components/shared/Modal'
+import DeleteModal from '../components/shared/DeleteModal'
+import AddIcon from '../components/shared/icons/AddIcon'
 
 export default function Start() {
   const [templateData, setTemplateData, getLatestData] = useContext(
@@ -193,7 +194,6 @@ export default function Start() {
   }
 
   const deleteSection = deleteData => {
-    console.log('data', deleteData)
     if (deleteData?.section === 'features') {
       setTemplateData({
         ...templateData,
@@ -204,8 +204,56 @@ export default function Start() {
           ),
         },
       })
+    } else if (deleteData?.section === 'faqs') {
+      setTemplateData({
+        ...templateData,
+        faqs: {
+          ...templateData.faqs,
+          data: templateData.faqs.data.filter(
+            data => data.id !== deleteData.id,
+          ),
+        },
+      })
     }
     setActiveDeleteModal({})
+  }
+
+  const addSection = (e, name) => {
+    e.preventDefault()
+    if (name === 'features') {
+      setTemplateData({
+        ...templateData,
+        features: {
+          ...templateData.features,
+          data: [
+            ...templateData.features.data,
+            {
+              id: templateData.features.data.length + 1,
+              heading: 'Heading',
+              description: 'Description',
+              image: '',
+              imageType: '',
+            },
+          ],
+        },
+      })
+      updateFeatureImage(templateData.features.data.length + 1)
+    } else if (name === 'faqs') {
+      setTemplateData({
+        ...templateData,
+        faqs: {
+          ...templateData.faqs,
+          data: [
+            ...templateData.faqs.data,
+            {
+              id: templateData.faqs.data.length + 1,
+              question: 'Question',
+              answer: 'Answer',
+            },
+          ],
+        },
+      })
+    }
   }
 
   // TODO sync this to localstate, so that preview inside the iframe can use it..
@@ -391,7 +439,7 @@ export default function Start() {
                     Hero Description
                   </label>
                   <textarea
-                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                    className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
                     id="inline-full-name"
                     type="text"
                     value={hero?.description}
@@ -531,7 +579,7 @@ export default function Start() {
                         Feature {feature?.id} Description
                       </label>
                       <textarea
-                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
                         id="inline-full-name"
                         type="text"
                         value={feature?.description}
@@ -569,6 +617,11 @@ export default function Start() {
                       </p>
                     </div>
                   ))}
+                  <div className="flex justify-center">
+                    <button onClick={e => addSection(e, 'features')}>
+                      <AddIcon />
+                    </button>
+                  </div>
                 </div>
                 <h3
                   className="block text-gray-200 font-bold text-xl mb-2 py-2"
@@ -599,26 +652,24 @@ export default function Start() {
                         <h3 className="inline-block text-gray-200 font-bold text-md">
                           FAQ {faq?.id}
                         </h3>
-                        {/* <div className="relative">
+                        <div className="relative">
                           <button
                             onClick={e => {
                               e.preventDefault()
-                              if (activeDropdown !== faq?.id) {
-                                setActiveDropdown(faq?.id)
+                              if (activeDeleteModal !== faq?.id) {
+                                setActiveDeleteModal({
+                                  id: faq?.id,
+                                  section: 'faqs',
+                                  name: `FAQ ${faq?.id}`,
+                                })
                               } else {
-                                setActiveDropdown('')
+                                setActiveDeleteModal({})
                               }
                             }}
                           >
-                            <ThreedotsHorizontal />
+                            <TrashIcon />
                           </button>
-                          {activeDropdown === faq?.id && (
-                            <div className="absolute right-0 z-10 bg-white rounded shadow-lg py-2 px-4 w-48 text-gray-800 flex flex-col">
-                              <a href="start">Test</a>
-                              <a href="start">Test</a>
-                            </div>
-                          )}
-                        </div> */}
+                        </div>
                       </div>
                       <label
                         className="block text-gray-200 font-semibold mb-1 mt-2"
@@ -643,7 +694,7 @@ export default function Start() {
                         FAQ {faq?.id} Answer
                       </label>
                       <textarea
-                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
                         id="inline-full-name"
                         type="text"
                         value={faq?.answer}
@@ -654,6 +705,11 @@ export default function Start() {
                       />
                     </div>
                   ))}
+                  <div className="flex justify-center">
+                    <button onClick={e => addSection(e, 'faqs')}>
+                      <AddIcon />
+                    </button>
+                  </div>
                 </div>
               </form>
             </div>
@@ -670,7 +726,7 @@ export default function Start() {
           />
         </div>
       </div>
-      <Modal
+      <DeleteModal
         show={activeDeleteModal?.id}
         data={activeDeleteModal}
         deleteSection={() => deleteSection(activeDeleteModal)}

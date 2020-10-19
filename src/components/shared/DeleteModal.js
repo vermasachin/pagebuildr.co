@@ -1,6 +1,6 @@
 import React, {useEffect, useRef} from 'react'
 
-export default function Modal({show, onClose, deleteSection, data}) {
+export default function DeleteModal({show, onClose, deleteSection, data}) {
   function useOutsideAlerter(ref) {
     useEffect(() => {
       /**

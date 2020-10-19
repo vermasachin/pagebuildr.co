@@ -74,6 +74,7 @@ export default function Preview({handleClick}) {
           className="features"
           onClick={e => handleClick(e, 'features')}
         >
+          <h2 className="heading text-center">{features?.heading}</h2>
           {features?.data &&
             features.data.map((feature, index) => {
               if (index % 2 === 0) {

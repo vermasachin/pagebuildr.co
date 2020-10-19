@@ -188,8 +188,13 @@ img {
 
 /* Odd features must be reversed using flex */
 
-.feature .heading {
+.features .heading {
   font-size: 2.25rem;
+  margin-bottom: 4rem;
+}
+
+.feature .heading {
+  font-size: 1.875rem;
   font-weight: 600;
   margin-bottom: 1rem;
 }
