@@ -9,14 +9,15 @@ import {
 import Preview from '../components/Preview'
 import {IFrame} from '../components/IFrame'
 import ThreedotsHorizontal from '../components/shared/icons/ThreedotsHorizontal'
-import ThreedotsVertical from '../components/shared/icons/ThreedotsVertical'
+import TrashIcon from '../components/shared/icons/TrashIcon'
 import {data} from 'autoprefixer'
+import Modal from '../components/shared/Modal'
 
 export default function Start() {
   const [templateData, setTemplateData, getLatestData] = useContext(
     TemplateDataContext,
   )
-  const [activeDropdown, setActiveDropdown] = useState('')
+  const [activeDeleteModal, setActiveDeleteModal] = useState({})
   const [randomImageSections, setRandomImageSections] = useState([])
 
   const {site, hero, features, faqs} = templateData
@@ -191,6 +192,22 @@ export default function Start() {
     })
   }
 
+  const deleteSection = deleteData => {
+    console.log('data', deleteData)
+    if (deleteData?.section === 'features') {
+      setTemplateData({
+        ...templateData,
+        features: {
+          ...templateData.features,
+          data: templateData.features.data.filter(
+            data => data.id !== deleteData.id,
+          ),
+        },
+      })
+    }
+    setActiveDeleteModal({})
+  }
+
   // TODO sync this to localstate, so that preview inside the iframe can use it..
 
   // Refs of different sections on the page.
@@ -202,7 +219,7 @@ export default function Start() {
   return (
     <>
       <div className="flex flex-wrap">
-        <div className="w-1/4 mb-4 flex flex-col items-center bg-gray-900 text-white">
+        <div className="w-1/4 flex flex-col items-center bg-gray-900 text-white">
           <div className="w-full rounded overflow-hidden shadow-lg p-6">
             <div className="flex flex-col items-center">
               <h1 className="text-2xl tracking-wide font-bold text-center">
@@ -466,95 +483,92 @@ export default function Start() {
                     onChange={handleFeatureTitle}
                     rows="1"
                   />
-                  {features?.data &&
-                    features?.data.map(feature => (
-                      <div key={feature.id}>
-                        <div className="flex justify-between mb-2 py-2">
-                          <h3 className="inline-block text-gray-200 font-bold text-md">
-                            Feature {feature?.id}
-                          </h3>
-                          <div className="relative">
-                            <button
-                              onClick={e => {
-                                e.preventDefault()
-                                if (activeDropdown !== feature?.id) {
-                                  setActiveDropdown(feature?.id)
-                                } else {
-                                  setActiveDropdown('')
-                                }
-                              }}
-                            >
-                              <ThreedotsHorizontal />
-                            </button>
-                            {activeDropdown === feature?.id && (
-                              <div className="absolute right-0 z-10 bg-white rounded shadow-lg py-2 px-4 w-48 text-gray-800 flex flex-col">
-                                <a href="start">Test</a>
-                                <a href="start">Test</a>
-                              </div>
-                            )}
-                          </div>
+                  {features?.data?.map(feature => (
+                    <div key={feature.id}>
+                      <div className="flex justify-between mb-2 py-2">
+                        <h3 className="inline-block text-gray-200 font-bold text-md">
+                          Feature {feature?.id}
+                        </h3>
+                        <div className="relative">
+                          <button
+                            onClick={e => {
+                              e.preventDefault()
+                              if (activeDeleteModal !== feature?.id) {
+                                setActiveDeleteModal({
+                                  id: feature?.id,
+                                  section: 'features',
+                                  name: `Feature ${feature?.id}`,
+                                })
+                              } else {
+                                setActiveDeleteModal({})
+                              }
+                            }}
+                          >
+                            <TrashIcon />
+                          </button>
                         </div>
-                        <label
-                          className="block text-gray-200 font-semibold mb-1 mt-2"
-                          htmlFor="inline-full-name"
-                        >
-                          Feature {feature?.id} Heading
-                        </label>
-                        <textarea
-                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                          id="inline-full-name"
-                          type="text"
-                          value={feature?.heading}
-                          placeholder={`${feature?.id} Heading`}
-                          name="heading"
-                          onChange={e => handleFeature(e, feature?.id)}
-                          rows="1"
-                        />
-                        <label
-                          className="block text-gray-200 font-semibold mb-1 mt-2"
-                          htmlFor="inline-full-name"
-                        >
-                          Feature {feature?.id} Description
-                        </label>
-                        <textarea
-                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                          id="inline-full-name"
-                          type="text"
-                          value={feature?.description}
-                          onChange={e => handleFeature(e, feature?.id)}
-                          placeholder={`${feature?.id} Description`}
-                          name="description"
-                          rows="4"
-                        />
-                        <p className="text-gray-400 text-xs italic">
-                          Get{' '}
-                          <a
-                            href="https://undraw.co/illustrations"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-purple-400"
-                          >
-                            free illustrations
-                          </a>{' '}
-                          or{' '}
-                          <a
-                            href="https://unsplash.com/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-purple-400"
-                          >
-                            free images
-                          </a>
-                          .
-                        </p>
-                        <p
-                          className="cursor-pointer text-right text-xs font-bold text-purple-400 pb-2 mb-2"
-                          onClick={() => updateFeatureImage(feature.id)}
-                        >
-                          Randomize illustration
-                        </p>
                       </div>
-                    ))}
+                      <label
+                        className="block text-gray-200 font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
+                      >
+                        Feature {feature?.id} Heading
+                      </label>
+                      <textarea
+                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="inline-full-name"
+                        type="text"
+                        value={feature?.heading}
+                        placeholder={`${feature?.id} Heading`}
+                        name="heading"
+                        onChange={e => handleFeature(e, feature?.id)}
+                        rows="1"
+                      />
+                      <label
+                        className="block text-gray-200 font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
+                      >
+                        Feature {feature?.id} Description
+                      </label>
+                      <textarea
+                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="inline-full-name"
+                        type="text"
+                        value={feature?.description}
+                        onChange={e => handleFeature(e, feature?.id)}
+                        placeholder={`${feature?.id} Description`}
+                        name="description"
+                        rows="5"
+                      />
+                      <p className="text-gray-400 text-xs italic">
+                        Get{' '}
+                        <a
+                          href="https://undraw.co/illustrations"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-purple-400"
+                        >
+                          free illustrations
+                        </a>{' '}
+                        or{' '}
+                        <a
+                          href="https://unsplash.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-purple-400"
+                        >
+                          free images
+                        </a>
+                        .
+                      </p>
+                      <p
+                        className="cursor-pointer text-right text-xs font-bold text-purple-400 pb-2 mb-2"
+                        onClick={() => updateFeatureImage(feature.id)}
+                      >
+                        Randomize illustration
+                      </p>
+                    </div>
+                  ))}
                 </div>
                 <h3
                   className="block text-gray-200 font-bold text-xl mb-2 py-2"
@@ -579,68 +593,67 @@ export default function Start() {
                     onChange={handleFaqTitle}
                     rows="1"
                   />
-                  {faqs?.data &&
-                    faqs?.data.map(faq => (
-                      <div key={faq.id}>
-                        <div className="flex justify-between mb-2 py-2">
-                          <h3 className="inline-block text-gray-200 font-bold text-md">
-                            FAQ {faq?.id}
-                          </h3>
-                          <div className="relative">
-                            <button
-                              onClick={e => {
-                                e.preventDefault()
-                                if (activeDropdown !== faq?.id) {
-                                  setActiveDropdown(faq?.id)
-                                } else {
-                                  setActiveDropdown('')
-                                }
-                              }}
-                            >
-                              <ThreedotsHorizontal />
-                            </button>
-                            {activeDropdown === faq?.id && (
-                              <div className="absolute right-0 z-10 bg-white rounded shadow-lg py-2 px-4 w-48 text-gray-800 flex flex-col">
-                                <a href="start">Test</a>
-                                <a href="start">Test</a>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                        <label
-                          className="block text-gray-200 font-semibold mb-1 mt-2"
-                          htmlFor="inline-full-name"
-                        >
-                          FAQ {faq?.id} Question
-                        </label>
-                        <textarea
-                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                          id="inline-full-name"
-                          type="text"
-                          value={faq?.question}
-                          placeholder={`${faq?.id} Question`}
-                          name="question"
-                          onChange={e => handleFaq(e, faq?.id)}
-                          rows="1"
-                        />
-                        <label
-                          className="block text-gray-200 font-semibold mb-1 mt-2"
-                          htmlFor="inline-full-name"
-                        >
-                          FAQ {faq?.id} Answer
-                        </label>
-                        <textarea
-                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                          id="inline-full-name"
-                          type="text"
-                          value={faq?.answer}
-                          onChange={e => handleFaq(e, faq?.id)}
-                          placeholder={`${faq?.id} Answer`}
-                          name="answer"
-                          rows="4"
-                        />
+                  {faqs?.data?.map(faq => (
+                    <div key={faq.id}>
+                      <div className="flex justify-between mb-2 py-2">
+                        <h3 className="inline-block text-gray-200 font-bold text-md">
+                          FAQ {faq?.id}
+                        </h3>
+                        {/* <div className="relative">
+                          <button
+                            onClick={e => {
+                              e.preventDefault()
+                              if (activeDropdown !== faq?.id) {
+                                setActiveDropdown(faq?.id)
+                              } else {
+                                setActiveDropdown('')
+                              }
+                            }}
+                          >
+                            <ThreedotsHorizontal />
+                          </button>
+                          {activeDropdown === faq?.id && (
+                            <div className="absolute right-0 z-10 bg-white rounded shadow-lg py-2 px-4 w-48 text-gray-800 flex flex-col">
+                              <a href="start">Test</a>
+                              <a href="start">Test</a>
+                            </div>
+                          )}
+                        </div> */}
                       </div>
-                    ))}
+                      <label
+                        className="block text-gray-200 font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
+                      >
+                        FAQ {faq?.id} Question
+                      </label>
+                      <textarea
+                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="inline-full-name"
+                        type="text"
+                        value={faq?.question}
+                        placeholder={`${faq?.id} Question`}
+                        name="question"
+                        onChange={e => handleFaq(e, faq?.id)}
+                        rows="1"
+                      />
+                      <label
+                        className="block text-gray-200 font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
+                      >
+                        FAQ {faq?.id} Answer
+                      </label>
+                      <textarea
+                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="inline-full-name"
+                        type="text"
+                        value={faq?.answer}
+                        onChange={e => handleFaq(e, faq?.id)}
+                        placeholder={`${faq?.id} Answer`}
+                        name="answer"
+                        rows="3"
+                      />
+                    </div>
+                  ))}
                 </div>
               </form>
             </div>
@@ -650,12 +663,19 @@ export default function Start() {
           id="render"
           className="sticky top-0 page-wrapper w-3/4 bg-gray-300"
         >
-          <IFrame title="preview" id="preview" handleClick={handleSectionClick}>
-            {/* <Preview /> */}
-          </IFrame>
-          {/* <iframe src="/preview" /> */}
+          <IFrame
+            title="preview"
+            id="preview"
+            handleClick={handleSectionClick}
+          />
         </div>
       </div>
+      <Modal
+        show={activeDeleteModal?.id}
+        data={activeDeleteModal}
+        deleteSection={() => deleteSection(activeDeleteModal)}
+        onClose={() => setActiveDeleteModal({})}
+      />
     </>
   )
 }
