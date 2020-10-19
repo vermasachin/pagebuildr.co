@@ -1,11 +1,9 @@
 import React, {useContext, useEffect, useState} from 'react'
 import {createPortal} from 'react-dom'
-import {TemplateDataContext} from '../shared/context/TemplateDataContext'
 import Preview from './Preview'
 
 export const IFrame = ({handleClick, children, head, ...props}) => {
   const [contentRef, setContentRef] = useState(null)
-  const [templateData] = useContext(TemplateDataContext)
 
   const mountNode = contentRef?.contentWindow?.document?.body
   const headNode = contentRef?.contentDocument?.head

@@ -7,7 +7,7 @@ export default function Preview({handleClick}) {
 
   if (!templateData) return null
 
-  const {site, hero, features, cta} = templateData
+  const {site, hero, features, faqs, cta} = templateData
 
   const css = `button {background: ${site?.primaryColor}};`
 
@@ -84,7 +84,12 @@ export default function Preview({handleClick}) {
                       <p className="subheading">{feature?.description}</p>
                     </div>
                     <div className="col-half">
-                      <img src={feature?.image} />
+                      {feature?.imageType === 'unDraw' && (
+                        <img src={`/static/images/undraw/${feature?.image}`} />
+                      )}
+                      {feature?.imageType === 'url' && (
+                        <img src={feature?.image} />
+                      )}
                     </div>
                   </div>
                 )
@@ -92,7 +97,12 @@ export default function Preview({handleClick}) {
                 return (
                   <div className="feature row" key={feature.id}>
                     <div className="col-half">
-                      <img src={feature?.image} />
+                      {feature?.imageType === 'unDraw' && (
+                        <img src={`/static/images/undraw/${feature?.image}`} />
+                      )}
+                      {feature?.imageType === 'url' && (
+                        <img src={feature?.image} />
+                      )}
                     </div>
                     <div className="col-half">
                       <h2 className="heading">{feature?.heading}</h2>
@@ -102,43 +112,23 @@ export default function Preview({handleClick}) {
                 )
               }
             })}
-          {/* <div className="feature row">
-            <div className="col-half">
-              <h2 className="heading">Group chats</h2>
-              <p className="subheading">
-                With sent receipts and read receipts, we make sure that you are
-                up to date with the status of the individual messages.
-              </p>
-            </div>
-            <div className="col-half">
-              <img src="https://svgur.com/i/QPL.svg" />
-            </div>
-          </div> */}
         </section>
-        <section id="faqs" className="faqs">
+        <section
+          id="faqs"
+          className="faqs"
+          onClick={e => handleClick(e, 'faqs')}
+        >
           <div>
-            <h2>FAQs</h2>
-            <div className="faq">
-              <p className="question">Do you use encryption?</p>
-              <p className="answer">Yes we use end to end encryption.</p>
-            </div>
-            <div className="faq">
-              <p className="question">Is your app available on iOS?</p>
-              <p className="answer">
-                Yes our app is available for both iOS and Android.
-              </p>
-            </div>
-            <div className="faq">
-              <p className="question">What happens if my account is hacked?</p>
-              <p className="answer">
-                We make it mandatory for the users to use 2FA, so it's not
-                possible to hack into anyone's account.
-              </p>
-            </div>
-            <div className="faq">
-              <p className="question">Do you use encryption?</p>
-              <p className="answer">Yes we use end to end encryption.</p>
-            </div>
+            <h2>{faqs.heading}</h2>
+            {faqs?.data &&
+              faqs.data.map(faq => {
+                return (
+                  <div className="faq" key={faq.id}>
+                    <p className="question">{faq.question}</p>
+                    <p className="answer">{faq.answer}</p>
+                  </div>
+                )
+              })}
           </div>
         </section>
         <section id="cta" className="cta">

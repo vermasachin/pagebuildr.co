@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import useLocalStorage from '../hooks/useLocalStorage'
 
-const TemplateDataContext = React.createContext([{}, () => {}])
+const TemplateDataContext = React.createContext([{}, () => {}, () => {}])
 
 const initialValue = {
   site: {
@@ -35,40 +35,47 @@ const initialValue = {
         heading: 'Higher deliverability',
         description:
           'With our services, rates of delivery are higest in the industry. 99.95% messages get delivered within 300 milliseconds.',
-        image: 'https://svgur.com/i/QQ3.svg',
+        image: '',
+        imageType: 'unDraw',
       },
       {
         id: 2,
         heading: 'Status receipts',
         description:
           'With sent receipts and read receipts, we make sure that you are up to date with the status of the individual messages.',
-        image: 'https://svgur.com/i/QR1.svg',
+        image: '',
+        imageType: 'unDraw',
       },
       {
         id: 3,
         heading: 'Group chats',
         description:
           'With sent receipts and read receipts, we make sure that you are up to date with the status of the individual messages.',
-        image: 'https://svgur.com/i/QPL.svg',
+        image: '',
+        imageType: 'unDraw',
       },
     ],
   },
   faqs: {
-    title: 'FAQs',
+    heading: 'FAQs',
     data: [
       {
+        id: 1,
         question: 'Do you use encryption?',
         answer: 'Yes we use end to end encryption.',
       },
       {
+        id: 2,
         question: 'Is your app available on iOS?',
         answer: 'Yes our app is available for both iOS and Android.',
       },
       {
+        id: 3,
         question: 'What happens if my account is hacked?',
         answer: `We make it mandatory for the users to use 2FA, so it's not possible to hack into anyone's account.`,
       },
       {
+        id: 4,
         question: 'Do you use encryption?',
         answer: 'Yes we use end to end encryption.',
       },
@@ -92,7 +99,7 @@ const TemplateDataProvider = ({children}) => {
   //   heroText: 'This is sample text.',
   // }
 
-  const [templateData, setTemplateData] = useLocalStorage(
+  const [templateData, setTemplateData, getLatestData] = useLocalStorage(
     'temporarySite',
     initialValue,
   )
@@ -100,7 +107,9 @@ const TemplateDataProvider = ({children}) => {
   // const [templateData, setTemplateData] = useState(initialValue)
 
   return (
-    <TemplateDataContext.Provider value={[templateData, setTemplateData]}>
+    <TemplateDataContext.Provider
+      value={[templateData, setTemplateData, getLatestData]}
+    >
       {children}
     </TemplateDataContext.Provider>
   )

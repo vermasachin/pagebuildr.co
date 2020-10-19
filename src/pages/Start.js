@@ -13,15 +13,16 @@ import ThreedotsVertical from '../components/shared/icons/ThreedotsVertical'
 import {data} from 'autoprefixer'
 
 export default function Start() {
-  const [templateData, setTemplateData] = useContext(TemplateDataContext)
+  const [templateData, setTemplateData, getLatestData] = useContext(
+    TemplateDataContext,
+  )
   const [activeDropdown, setActiveDropdown] = useState('')
+  const [randomImageSections, setRandomImageSections] = useState([])
 
-  const {site, hero, features} = templateData
+  const {site, hero, features, faqs} = templateData
 
   useEffect(() => {
-    if (!hero?.image) {
-      updateHeroImage()
-    }
+    checkImages()
   }, [])
 
   const appHtml = renderToString(
@@ -32,7 +33,18 @@ export default function Start() {
     </TemplateDataProvider>,
   )
 
-  console.log('appp1', appHtml)
+  const checkImages = () => {
+    if (!hero?.image) {
+      updateHeroImage()
+    }
+
+    features?.data?.forEach(feature => {
+      if (!feature?.image) {
+        updateFeatureImage(feature.id)
+      }
+    })
+  }
+  // console.log('appp1', appHtml)
 
   // Smooth scroll on the left editing panel to the respective input fields section, when a component in clicked
   const scrollToRef = ref =>
@@ -52,7 +64,7 @@ export default function Start() {
     })
   }
 
-  const handleFeaturesTitle = e => {
+  const handleFeatureTitle = e => {
     setTemplateData({
       ...templateData,
       features: {
@@ -62,7 +74,17 @@ export default function Start() {
     })
   }
 
-  const handleFeatures = (e, id) => {
+  const handleFaqTitle = e => {
+    setTemplateData({
+      ...templateData,
+      faqs: {
+        ...templateData.faqs,
+        [e.target.name]: e.target.value,
+      },
+    })
+  }
+
+  const handleFeature = (e, id) => {
     setTemplateData({
       ...templateData,
       features: {
@@ -78,10 +100,25 @@ export default function Start() {
     })
   }
 
+  const handleFaq = (e, id) => {
+    setTemplateData({
+      ...templateData,
+      faqs: {
+        ...templateData.faqs,
+        data: templateData.faqs.data.map(data => {
+          if (data.id === id) {
+            return {...data, [e.target.name]: e.target.value}
+          } else {
+            return data
+          }
+        }),
+      },
+    })
+  }
+
   const handlebuttonThemeToggle = e => {
     const theme = e.target.checked ? 'light' : 'dark'
 
-    console.log('theme', e.target.checked)
     setTemplateData({
       ...templateData,
       site: {...templateData.site, buttonTheme: theme},
@@ -105,15 +142,44 @@ export default function Start() {
       scrollToRef(heroRef)
     } else if (sectionName === 'features') {
       scrollToRef(featuresRef)
+    } else if (sectionName === 'faqs') {
+      scrollToRef(faqsRef)
     }
   }
 
   const updateHeroImage = () => {
     const random = Math.floor(Math.random() * Math.floor(undraw.length - 1))
-    setTemplateData({
+    const templateData = getLatestData()
+
+    const newData = {
       ...templateData,
-      hero: {...templateData.hero, image: undraw[random], imageType: 'unDraw'},
-    })
+      hero: {
+        ...templateData.hero,
+        image: undraw[random],
+        imageType: 'unDraw',
+      },
+    }
+    return setTemplateData(newData)
+  }
+
+  const updateFeatureImage = id => {
+    const random = Math.floor(Math.random() * Math.floor(undraw.length - 1))
+    const templateData = getLatestData()
+
+    const newData = {
+      ...templateData,
+      features: {
+        ...templateData.features,
+        data: templateData.features.data.map(data => {
+          if (data.id === id) {
+            return {...data, image: undraw[random], imageType: 'unDraw'}
+          } else {
+            return data
+          }
+        }),
+      },
+    }
+    return setTemplateData(newData)
   }
 
   const chooseButtonStyle = (e, name) => {
@@ -131,6 +197,7 @@ export default function Start() {
   const siteSettingRef = useRef(null)
   const heroRef = useRef(null)
   const featuresRef = useRef(null)
+  const faqsRef = useRef(null)
 
   return (
     <>
@@ -396,82 +463,187 @@ export default function Start() {
                     value={features?.heading}
                     placeholder="Features Heading"
                     name="heading"
-                    onChange={handleFeaturesTitle}
+                    onChange={handleFeatureTitle}
                     rows="1"
                   />
-                </div>
-                <div>
-                  <div className="mb-4">
-                    {features?.data &&
-                      features?.data.map(feature => (
-                        <div key={feature.id}>
-                          <div className="flex justify-between mb-2 py-2">
-                            <h3 className="inline-block text-gray-200 font-bold text-md">
-                              Feature {feature?.id}
-                            </h3>
-                            <div className="relative">
-                              <button
-                                onClick={e => {
-                                  e.preventDefault()
-                                  if (activeDropdown !== feature?.id) {
-                                    setActiveDropdown(feature?.id)
-                                  } else {
-                                    setActiveDropdown('')
-                                  }
-                                }}
-                              >
-                                <ThreedotsHorizontal />
-                              </button>
-                              {activeDropdown === feature?.id && (
-                                <div className="absolute right-0 z-10 bg-white rounded shadow-lg py-2 px-4 w-48 text-gray-800 flex flex-col">
-                                  <a href="start">Test</a>
-                                  <a href="start">Test</a>
-                                </div>
-                              )}
-                            </div>
+                  {features?.data &&
+                    features?.data.map(feature => (
+                      <div key={feature.id}>
+                        <div className="flex justify-between mb-2 py-2">
+                          <h3 className="inline-block text-gray-200 font-bold text-md">
+                            Feature {feature?.id}
+                          </h3>
+                          <div className="relative">
+                            <button
+                              onClick={e => {
+                                e.preventDefault()
+                                if (activeDropdown !== feature?.id) {
+                                  setActiveDropdown(feature?.id)
+                                } else {
+                                  setActiveDropdown('')
+                                }
+                              }}
+                            >
+                              <ThreedotsHorizontal />
+                            </button>
+                            {activeDropdown === feature?.id && (
+                              <div className="absolute right-0 z-10 bg-white rounded shadow-lg py-2 px-4 w-48 text-gray-800 flex flex-col">
+                                <a href="start">Test</a>
+                                <a href="start">Test</a>
+                              </div>
+                            )}
                           </div>
-                          <label
-                            className="block text-gray-200 font-semibold mb-1 mt-2"
-                            htmlFor="inline-full-name"
-                          >
-                            Feature {feature?.id} Heading
-                          </label>
-                          <textarea
-                            className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                            id="inline-full-name"
-                            type="text"
-                            value={feature?.heading}
-                            placeholder={`${feature?.id} Heading`}
-                            name="heading"
-                            onChange={e => handleFeatures(e, feature?.id)}
-                            rows="1"
-                          />
-                          <label
-                            className="block text-gray-200 font-semibold mb-1 mt-2"
-                            htmlFor="inline-full-name"
-                          >
-                            Feature {feature?.id} Description
-                          </label>
-                          <textarea
-                            className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                            id="inline-full-name"
-                            type="text"
-                            value={feature?.description}
-                            onChange={e => handleFeatures(e, feature?.id)}
-                            placeholder={`${feature?.id} Heading`}
-                            name="description"
-                            rows="4"
-                          />
                         </div>
-                      ))}
-                  </div>
+                        <label
+                          className="block text-gray-200 font-semibold mb-1 mt-2"
+                          htmlFor="inline-full-name"
+                        >
+                          Feature {feature?.id} Heading
+                        </label>
+                        <textarea
+                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                          id="inline-full-name"
+                          type="text"
+                          value={feature?.heading}
+                          placeholder={`${feature?.id} Heading`}
+                          name="heading"
+                          onChange={e => handleFeature(e, feature?.id)}
+                          rows="1"
+                        />
+                        <label
+                          className="block text-gray-200 font-semibold mb-1 mt-2"
+                          htmlFor="inline-full-name"
+                        >
+                          Feature {feature?.id} Description
+                        </label>
+                        <textarea
+                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                          id="inline-full-name"
+                          type="text"
+                          value={feature?.description}
+                          onChange={e => handleFeature(e, feature?.id)}
+                          placeholder={`${feature?.id} Description`}
+                          name="description"
+                          rows="4"
+                        />
+                        <p className="text-gray-400 text-xs italic">
+                          Get{' '}
+                          <a
+                            href="https://undraw.co/illustrations"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-purple-400"
+                          >
+                            free illustrations
+                          </a>{' '}
+                          or{' '}
+                          <a
+                            href="https://unsplash.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-purple-400"
+                          >
+                            free images
+                          </a>
+                          .
+                        </p>
+                        <p
+                          className="cursor-pointer text-right text-xs font-bold text-purple-400 pb-2 mb-2"
+                          onClick={() => updateFeatureImage(feature.id)}
+                        >
+                          Randomize illustration
+                        </p>
+                      </div>
+                    ))}
+                </div>
+                <h3
+                  className="block text-gray-200 font-bold text-xl mb-2 py-2"
+                  ref={faqsRef}
+                >
+                  FAQs
+                </h3>
+                <div className="mb-4">
+                  <label
+                    className="block text-gray-200 font-semibold mb-1 mt-2"
+                    htmlFor="inline-full-name"
+                  >
+                    FAQs Title
+                  </label>
+                  <textarea
+                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                    id="inline-full-name"
+                    type="text"
+                    value={faqs?.heading}
+                    placeholder="FAQ Heading"
+                    name="heading"
+                    onChange={handleFaqTitle}
+                    rows="1"
+                  />
+                  {faqs?.data &&
+                    faqs?.data.map(faq => (
+                      <div key={faq.id}>
+                        <div className="flex justify-between mb-2 py-2">
+                          <h3 className="inline-block text-gray-200 font-bold text-md">
+                            FAQ {faq?.id}
+                          </h3>
+                          <div className="relative">
+                            <button
+                              onClick={e => {
+                                e.preventDefault()
+                                if (activeDropdown !== faq?.id) {
+                                  setActiveDropdown(faq?.id)
+                                } else {
+                                  setActiveDropdown('')
+                                }
+                              }}
+                            >
+                              <ThreedotsHorizontal />
+                            </button>
+                            {activeDropdown === faq?.id && (
+                              <div className="absolute right-0 z-10 bg-white rounded shadow-lg py-2 px-4 w-48 text-gray-800 flex flex-col">
+                                <a href="start">Test</a>
+                                <a href="start">Test</a>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        <label
+                          className="block text-gray-200 font-semibold mb-1 mt-2"
+                          htmlFor="inline-full-name"
+                        >
+                          FAQ {faq?.id} Question
+                        </label>
+                        <textarea
+                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                          id="inline-full-name"
+                          type="text"
+                          value={faq?.question}
+                          placeholder={`${faq?.id} Question`}
+                          name="question"
+                          onChange={e => handleFaq(e, faq?.id)}
+                          rows="1"
+                        />
+                        <label
+                          className="block text-gray-200 font-semibold mb-1 mt-2"
+                          htmlFor="inline-full-name"
+                        >
+                          FAQ {faq?.id} Answer
+                        </label>
+                        <textarea
+                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                          id="inline-full-name"
+                          type="text"
+                          value={faq?.answer}
+                          onChange={e => handleFaq(e, faq?.id)}
+                          placeholder={`${faq?.id} Answer`}
+                          name="answer"
+                          rows="4"
+                        />
+                      </div>
+                    ))}
                 </div>
               </form>
             </div>
-            <div className="h-64">test</div>
-            <div className="h-64">test</div>
-            <div className="h-64">test</div>
-            <div className="h-64">test</div>
           </div>
         </div>
         <div

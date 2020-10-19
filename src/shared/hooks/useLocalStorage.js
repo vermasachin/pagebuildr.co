@@ -26,9 +26,12 @@ export default function useLocalStorage(key, initialValue) {
       const valueToStore =
         value instanceof Function ? value(storedValue) : value
       // Save state
-      setStoredValue(valueToStore)
+      // setStoredValue(valueToStore)
       // Save to local storage
+
       window.localStorage.setItem(key, JSON.stringify(valueToStore))
+
+      return setStoredValue(valueToStore)
     } catch (error) {
       // A more advanced implementation would handle the error case
       console.log(error)
@@ -37,10 +40,15 @@ export default function useLocalStorage(key, initialValue) {
 
   const item = window.localStorage.getItem(key)
 
+  const getLatestData = () => {
+    return JSON.parse(window.localStorage.getItem(key)) || initialValue
+  }
+
+  //
   if (item && JSON.parse(item)?.site?.version !== initialValue?.site?.version) {
     console.warn('Version mismatch, clearing data')
     window.localStorage.removeItem(key)
   }
 
-  return [storedValue, setValue]
+  return [storedValue, setValue, getLatestData]
 }

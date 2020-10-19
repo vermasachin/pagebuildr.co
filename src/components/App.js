@@ -1,5 +1,7 @@
 import React, {createContext, useContext} from 'react'
 import {Redirect, Switch} from 'react-router-dom'
+import regeneratorRuntime from 'regenerator-runtime'
+
 import routes from '../routes'
 import PublicRoute from './routes/PublicRoute'
 import {TemplateDataProvider} from '../shared/context/TemplateDataContext'
