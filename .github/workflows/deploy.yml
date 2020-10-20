@@ -14,5 +14,10 @@ jobs:
         password: ${{ secrets.PASSWORD }}
         port: ${{ secrets.PORT }}
         script: |
-          whoami
-          ls -al
+          git clone --depth 1 git@github.com:vermasachin/landing-page-generator.git
+          cd landing-page-generator
+          npm install
+          npm run build
+          rm /var/www/pagebuildr.co/html/*
+          cp -a dist/. /var/www/pagebuildr.co/html/
+          sudo systemctl reload nginx
