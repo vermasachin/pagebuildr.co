@@ -21,4 +21,4 @@ jobs:
           npm run build
           rm -rf /var/www/pagebuildr.co/html/*
           cp -a dist/. /var/www/pagebuildr.co/html/
-          echo ${{ secrets.PASSWORD }} | sudo -S command systemctl reload nginx
+          echo ${{ secrets.PASSWORD }} | sudo -S systemctl reload nginx
