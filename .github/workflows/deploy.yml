@@ -19,6 +19,6 @@ jobs:
           cd landing-page-generator
           npm install
           npm run build
-          rm /var/www/pagebuildr.co/html/*
+          rm -rf /var/www/pagebuildr.co/html/*
           cp -a dist/. /var/www/pagebuildr.co/html/
           sudo systemctl reload nginx
