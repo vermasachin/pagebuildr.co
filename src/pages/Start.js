@@ -35,6 +35,8 @@ export default function Start() {
     </TemplateDataProvider>,
   )
 
+  console.log('test', appHtml)
+
   const checkImages = () => {
     if (!hero?.image) {
       updateHeroImage()

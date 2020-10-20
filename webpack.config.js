@@ -46,7 +46,19 @@ module.exports = env => {
     plugins: [
       isDevelopment && new ReactRefreshPlugin(),
       new HTMLWebpackPlugin({
+        filename: 'app',
         template: 'public/index.html',
+        chunks: ['main'],
+      }),
+      new HTMLWebpackPlugin({
+        filename: '404',
+        template: '404.html',
+        chunks: ['404Entry'],
+      }),
+      new HTMLWebpackPlugin({
+        filename: 'index.html',
+        template: 'src/staticPages/home.html',
+        chunks: ['indexEntry'],
       }),
       new MiniCssExtractPlugin(),
       new CopyWebpackPlugin({
@@ -57,8 +69,9 @@ module.exports = env => {
       hot: true,
       port: 5000,
       host: '0.0.0.0',
-      public: '192.168.1.3:5000',
+      public: '192.168.1.11:5000',
       historyApiFallback: {
+        index: '/404',
         disableDotRule: true,
       },
       disableHostCheck: true,

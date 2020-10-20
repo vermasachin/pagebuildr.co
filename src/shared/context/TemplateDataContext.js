@@ -17,6 +17,7 @@ const initialValue = {
     primaryColor: '#9f7aea',
     buttonType: 'simple', // simple || shadow || round
     buttonTheme: 'light',
+    free: true,
   },
 
   hero: {

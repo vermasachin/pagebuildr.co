@@ -266,6 +266,20 @@ img {
   text-align: center;
 }
 
+.built-on-pagebuildr {
+  position: fixed !important;
+  bottom: 12px !important;
+  right: 10px !important;
+  padding: 7px 10px !important;
+  border-radius: 4px !important;
+  z-index: 100000000000 !important;
+  color: white !important;
+  background-color: #8250e6 !important;
+  letter-spacing: .5px !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+  box-shadow: 0px 0px 18px 0 rgba(0,0,0,.33) !important;
+}
 `
 
 export default template1

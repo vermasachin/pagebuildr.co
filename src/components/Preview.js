@@ -133,11 +133,8 @@ export default function Preview({handleClick}) {
           </div>
         </section>
         <section id="cta" className="cta">
-          <h2>Our app in on it's way!</h2>
-          <p>
-            Stay tuned to get more updates. Enter your email to get the app
-            first.
-          </p>
+          <h2>{cta?.heading}</h2>
+          <p>{cta?.description}</p>
           <form>
             <input type="email" placeholder="johndoe@example.com" required />
             <button
@@ -154,6 +151,15 @@ export default function Preview({handleClick}) {
       <footer id="footer" className="footer">
         <p>&copy; 2020 All Rights Reserved</p>
       </footer>
+      {site?.free && (
+        <a
+          className="built-on-pagebuildr"
+          href="https://pagebuildr.co/?ref=footer_credit"
+          target="_blank"
+        >
+          Built on PageBuildr
+        </a>
+      )}
     </>
   )
 }

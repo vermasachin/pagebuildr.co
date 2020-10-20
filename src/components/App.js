@@ -27,7 +27,7 @@ export default function App() {
             />
           )
         })}
-        <Redirect to="/preview" />
+        <Redirect to="/404" />
       </Switch>
     </TemplateDataProvider>
   )
