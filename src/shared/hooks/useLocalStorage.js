@@ -47,7 +47,9 @@ export default function useLocalStorage(key, initialValue) {
   //
   if (item && JSON.parse(item)?.site?.version !== initialValue?.site?.version) {
     console.warn('Version mismatch, clearing data')
-    window.localStorage.removeItem(key)
+
+    window.localStorage.setItem(key, JSON.stringify(initialValue))
+    location.reload() // hack for reloading window when I make a change in template from the backend and some data from old template already exists in client's local storage
   }
 
   return [storedValue, setValue, getLatestData]
