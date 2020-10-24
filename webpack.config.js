@@ -46,12 +46,12 @@ module.exports = env => {
     plugins: [
       isDevelopment && new ReactRefreshPlugin(),
       new HTMLWebpackPlugin({
-        filename: 'app.html',
+        filename: 'app/index.html',
         template: 'public/index.html',
         chunks: ['main'],
       }),
       new HTMLWebpackPlugin({
-        filename: '404.html',
+        filename: '404/index.html',
         template: '404.html',
         chunks: ['404Entry'],
       }),
