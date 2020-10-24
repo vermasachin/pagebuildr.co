@@ -1,4 +1,4 @@
-name: remote ssh command
+name: Deploy
 on: [push]
 jobs:
 
@@ -14,9 +14,9 @@ jobs:
         password: ${{ secrets.PASSWORD }}
         port: ${{ secrets.PORT }}
         script: |
-          rm -rf landing-page-generator
+          rm -rf pagebuildr.co
           git clone --depth 1 git@github.com:vermasachin/pagebuildr.co.git
-          cd landing-page-generator
+          cd pagebuildr.co
           npm install
           npm run build
           rm -rf /var/www/pagebuildr.co/html/*
