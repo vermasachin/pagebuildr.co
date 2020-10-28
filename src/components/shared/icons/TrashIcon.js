@@ -6,8 +6,9 @@ const TrashIcon = () => {
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
-      stroke="currentColor"
+      stroke="#888"
       style={{width: 24, cursor: 'pointer'}}
+      className="delete-icon"
     >
       <path
         strokeLinecap="round"

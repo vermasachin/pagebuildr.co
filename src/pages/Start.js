@@ -13,19 +13,40 @@ import TrashIcon from '../components/shared/icons/TrashIcon'
 import {data} from 'autoprefixer'
 import DeleteModal from '../components/shared/DeleteModal'
 import AddIcon from '../components/shared/icons/AddIcon'
+import {common} from '../shared/api'
+import useDebounce from '../shared/hooks/useDebounce'
 
 export default function Start() {
   const [templateData, setTemplateData, getLatestData] = useContext(
     TemplateDataContext,
   )
   const [activeDeleteModal, setActiveDeleteModal] = useState({})
-  const [randomImageSections, setRandomImageSections] = useState([])
+  const [isSaving, setIsSaving] = useState(false)
 
-  const {site, hero, features, faqs} = templateData
+  const {data} = templateData
+  const {site, hero, features, faqs} = data
 
   useEffect(() => {
-    checkImages()
+    initPage()
   }, [])
+
+  const initPage = () => {
+    checkImages()
+    setTimeout(() => syncTemplateWithBackend(), 3000)
+  }
+
+  const syncTemplateWithBackend = async (templateData = getLatestData()) => {
+    const {syncWebsite} = common
+    console.log('sending', templateData)
+    const {data} = await syncWebsite(templateData)
+    console.log('hereeee', data)
+
+    if (!data) {
+      return
+    }
+    setTemplateData(data)
+    // checkImages()
+  }
 
   const appHtml = renderToString(
     <TemplateDataProvider>
@@ -34,8 +55,6 @@ export default function Start() {
       </html>
     </TemplateDataProvider>,
   )
-
-  console.log('test', appHtml)
 
   const checkImages = () => {
     if (!hero?.image) {
@@ -64,16 +83,26 @@ export default function Start() {
     }
     setTemplateData({
       ...templateData,
-      hero: {...templateData.hero, [e.target.name]: e.target.value, imageType},
+      data: {
+        ...templateData?.data,
+        hero: {
+          ...templateData?.data?.hero,
+          [e.target.name]: e.target.value,
+          imageType,
+        },
+      },
     })
   }
 
   const handleFeatureTitle = e => {
     setTemplateData({
       ...templateData,
-      features: {
-        ...templateData.features,
-        [e.target.name]: e.target.value,
+      data: {
+        ...templateData.data,
+        features: {
+          ...templateData.data.features,
+          [e.target.name]: e.target.value,
+        },
       },
     })
   }
@@ -81,9 +110,12 @@ export default function Start() {
   const handleFaqTitle = e => {
     setTemplateData({
       ...templateData,
-      faqs: {
-        ...templateData.faqs,
-        [e.target.name]: e.target.value,
+      data: {
+        ...templateData.data,
+        faqs: {
+          ...templateData.data.faqs,
+          [e.target.name]: e.target.value,
+        },
       },
     })
   }
@@ -91,15 +123,18 @@ export default function Start() {
   const handleFeature = (e, id) => {
     setTemplateData({
       ...templateData,
-      features: {
-        ...templateData.features,
-        data: templateData.features.data.map(data => {
-          if (data.id === id) {
-            return {...data, [e.target.name]: e.target.value}
-          } else {
-            return data
-          }
-        }),
+      data: {
+        ...templateData.data,
+        features: {
+          ...templateData?.data?.features,
+          data: templateData?.data?.features?.data?.map(data => {
+            if (data.id === id) {
+              return {...data, [e.target.name]: e.target.value}
+            } else {
+              return data
+            }
+          }),
+        },
       },
     })
   }
@@ -107,15 +142,18 @@ export default function Start() {
   const handleFaq = (e, id) => {
     setTemplateData({
       ...templateData,
-      faqs: {
-        ...templateData.faqs,
-        data: templateData.faqs.data.map(data => {
-          if (data.id === id) {
-            return {...data, [e.target.name]: e.target.value}
-          } else {
-            return data
-          }
-        }),
+      data: {
+        ...templateData.data,
+        faqs: {
+          ...templateData?.data?.faqs,
+          data: templateData?.data?.faqs?.data?.map(data => {
+            if (data.id === id) {
+              return {...data, [e.target.name]: e.target.value}
+            } else {
+              return data
+            }
+          }),
+        },
       },
     })
   }
@@ -125,14 +163,20 @@ export default function Start() {
 
     setTemplateData({
       ...templateData,
-      site: {...templateData.site, buttonTheme: theme},
+      data: {
+        ...templateData.data,
+        site: {...templateData?.data?.site, buttonTheme: theme},
+      },
     })
   }
 
   const handleSiteSettings = e => {
     setTemplateData({
       ...templateData,
-      site: {...templateData.site, [e.target.name]: e.target.value},
+      data: {
+        ...templateData.data,
+        site: {...templateData.data.site, [e.target.name]: e.target.value},
+      },
     })
   }
 
@@ -157,10 +201,13 @@ export default function Start() {
 
     const newData = {
       ...templateData,
-      hero: {
-        ...templateData.hero,
-        image: undraw[random],
-        imageType: 'unDraw',
+      data: {
+        ...templateData?.data,
+        hero: {
+          ...templateData?.data?.hero,
+          image: undraw[random],
+          imageType: 'unDraw',
+        },
       },
     }
     return setTemplateData(newData)
@@ -172,15 +219,18 @@ export default function Start() {
 
     const newData = {
       ...templateData,
-      features: {
-        ...templateData.features,
-        data: templateData.features.data.map(data => {
-          if (data.id === id) {
-            return {...data, image: undraw[random], imageType: 'unDraw'}
-          } else {
-            return data
-          }
-        }),
+      data: {
+        ...templateData?.data,
+        features: {
+          ...templateData?.data?.features,
+          data: templateData?.data?.features?.data?.map(data => {
+            if (data.id === id) {
+              return {...data, image: undraw[random], imageType: 'unDraw'}
+            } else {
+              return data
+            }
+          }),
+        },
       },
     }
     return setTemplateData(newData)
@@ -191,7 +241,10 @@ export default function Start() {
 
     setTemplateData({
       ...templateData,
-      site: {...templateData.site, buttonType: name},
+      data: {
+        ...templateData.data,
+        site: {...templateData.data.site, buttonType: name},
+      },
     })
   }
 
@@ -199,21 +252,27 @@ export default function Start() {
     if (deleteData?.section === 'features') {
       setTemplateData({
         ...templateData,
-        features: {
-          ...templateData.features,
-          data: templateData.features.data.filter(
-            data => data.id !== deleteData.id,
-          ),
+        data: {
+          ...templateData?.data,
+          features: {
+            ...templateData?.data?.features,
+            data: templateData?.data?.features?.data?.filter(
+              data => data?.id !== deleteData?.id,
+            ),
+          },
         },
       })
     } else if (deleteData?.section === 'faqs') {
       setTemplateData({
         ...templateData,
-        faqs: {
-          ...templateData.faqs,
-          data: templateData.faqs.data.filter(
-            data => data.id !== deleteData.id,
-          ),
+        data: {
+          ...templateData?.data,
+          faqs: {
+            ...templateData?.data?.faqs,
+            data: templateData?.data?.faqs?.data?.filter(
+              data => data?.id !== deleteData?.id,
+            ),
+          },
         },
       })
     }
@@ -226,11 +285,11 @@ export default function Start() {
       setTemplateData({
         ...templateData,
         features: {
-          ...templateData.features,
+          ...templateData?.features,
           data: [
-            ...templateData.features.data,
+            ...templateData?.features?.data,
             {
-              id: templateData.features.data.length + 1,
+              id: templateData?.features?.data?.length + 1,
               heading: 'Heading',
               description: 'Description',
               image: '',
@@ -239,16 +298,16 @@ export default function Start() {
           ],
         },
       })
-      updateFeatureImage(templateData.features.data.length + 1)
+      updateFeatureImage(templateData?.features?.data?.length + 1)
     } else if (name === 'faqs') {
       setTemplateData({
         ...templateData,
         faqs: {
-          ...templateData.faqs,
+          ...templateData?.faqs,
           data: [
-            ...templateData.faqs.data,
+            ...templateData?.faqs?.data,
             {
-              id: templateData.faqs.data.length + 1,
+              id: templateData?.faqs?.data?.length + 1,
               question: 'Question',
               answer: 'Answer',
             },
@@ -269,451 +328,488 @@ export default function Start() {
   return (
     <>
       <div className="flex flex-wrap">
-        <div className="w-1/4 flex flex-col items-center bg-gray-900 text-white">
-          <div className="w-full rounded overflow-hidden shadow-lg p-6">
-            <div className="flex flex-col items-center">
-              <h1 className="text-2xl tracking-wide font-bold text-center">
-                Create your site
-              </h1>
-              <p className="text-center text-sm">
-                Enter the details of your site below.
-              </p>
-              <form className="w-full rounded pt-6 pb-8 mb-4">
-                <h3
-                  className="block text-gray-200 font-bold text-xl mb-2 py-2"
-                  ref={siteSettingRef}
-                >
-                  Site Settings
-                </h3>
-                <div className="mb-4">
-                  <label
-                    className="block text-gray-200 font-semibold mb-1 mt-2"
-                    htmlFor="inline-full-name"
-                  >
-                    Site Name
-                  </label>
-                  <input
-                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                    id="site-name"
-                    type="text"
-                    value={site?.name}
-                    placeholder="Site Name"
-                    name="name"
-                    onChange={handleSiteSettings}
-                  />
-                  <div className="flex flex-wrap items-start justify-between">
-                    <div>
+        {/* {isSaving && <p>Saving......</p>} */}
+        <div className="w-1/4 max-w-lg flex flex-col items-center">
+          <div className="border border-gray-300 mx-3 my-4">
+            <div className="w-full rounded overflow-hidden p-6">
+              <div className="flex flex-col items-center">
+                <h1 className="text-2xl tracking-wide font-bold text-center">
+                  Create your site
+                </h1>
+                <p className="text-center text-sm">
+                  Enter the details of your site below.
+                </p>
+                <form className="w-full rounded">
+                  <div className="border-b border-gray-400 pt-6 pb-8 mb-4">
+                    <h3
+                      className="block text-gray-500  font-bold text-xl mb-2 py-2"
+                      ref={siteSettingRef}
+                    >
+                      Site Settings
+                    </h3>
+                    <div className="mb-4">
                       <label
-                        className="block text-gray-200 font-semibold mb-1 mt-2"
+                        className="block text-gray-500  font-semibold mb-1 mt-2"
                         htmlFor="inline-full-name"
                       >
-                        Main Color
+                        Site Name
                       </label>
                       <input
-                        className="w-32 h-10 appearance-none rounded px-2 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                        id="main-color"
-                        type="color"
-                        value={site?.primaryColor}
-                        placeholder="Main Color"
-                        name="primaryColor"
+                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="site-name"
+                        type="text"
+                        value={site?.name}
+                        placeholder="Site Name"
+                        name="name"
                         onChange={handleSiteSettings}
                       />
-                    </div>
-                    <div>
                       <label
-                        htmlFor="buttonLightToggle"
-                        className="block text-gray-200 font-semibold mb-1 mt-2"
+                        className="block text-gray-500  font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
                       >
-                        Button Text Color
+                        Site Title
                       </label>
-                      <div className="w-12 relative inline-block my-2 align-middle select-none transition duration-200 ease-in">
-                        <input
-                          type="checkbox"
-                          name="toggle"
-                          id="toggle"
-                          className="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"
-                          checked={site?.buttonTheme === 'light'}
-                          onChange={handlebuttonThemeToggle}
-                        />
-                        <label
-                          htmlFor="toggle"
-                          className="toggle-label w-12 block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"
-                        ></label>
+                      <textarea
+                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="inline-full-name"
+                        type="text"
+                        value={site?.title}
+                        placeholder="Site Title"
+                        name="title"
+                        onChange={handleSiteSettings}
+                        rows="1"
+                      />
+                      <label
+                        className="block text-gray-500  font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
+                      >
+                        Site Description
+                      </label>
+                      <textarea
+                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="inline-full-name"
+                        type="text"
+                        value={site?.description}
+                        placeholder="Site Description"
+                        name="description"
+                        onChange={handleSiteSettings}
+                        rows="3"
+                      />
+                      <div className="flex flex-wrap items-start justify-between">
+                        <div>
+                          <label
+                            className="block text-gray-500  font-semibold mb-1 mt-2"
+                            htmlFor="inline-full-name"
+                          >
+                            Main Color
+                          </label>
+                          <input
+                            className="w-32 h-10 appearance-none rounded px-2 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                            id="main-color"
+                            type="color"
+                            value={site?.primaryColor}
+                            placeholder="Main Color"
+                            name="primaryColor"
+                            onChange={handleSiteSettings}
+                          />
+                        </div>
+                        <div>
+                          <label
+                            htmlFor="buttonLightToggle"
+                            className="block text-gray-500  font-semibold mb-1 mt-2"
+                          >
+                            Button Text Color
+                          </label>
+                          <div className="w-12 relative inline-block my-2 align-middle select-none transition duration-200 ease-in">
+                            <input
+                              type="checkbox"
+                              name="toggle"
+                              id="toggle"
+                              className="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"
+                              checked={site?.buttonTheme === 'light'}
+                              onChange={handlebuttonThemeToggle}
+                            />
+                            <label
+                              htmlFor="toggle"
+                              className="toggle-label w-12 block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"
+                            ></label>
+                          </div>
+                          <label className="inline-block text-gray-500  font-semibold mx-2 my-1">
+                            {site?.buttonTheme === 'light' ? 'Light' : 'Dark'}
+                          </label>
+                        </div>
                       </div>
-                      <label className="inline-block text-gray-200 font-semibold mx-2 my-1">
-                        {site?.buttonTheme === 'light' ? 'Light' : 'Dark'}
+                      <label
+                        className="block text-gray-500  font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
+                      >
+                        Button Style
                       </label>
+                      <div className="flex flex-wrap justify-between bg-white py-4 px-1 rounded ">
+                        <div
+                          className={`${
+                            site?.buttonType === 'simple'
+                              ? 'border-green-500 border-4 py-1 px-1'
+                              : 'border-gray-500 border-1 py-2 px-2'
+                          } rounded cursor-pointer my-4`}
+                          onClick={e => chooseButtonStyle(e, 'simple')}
+                        >
+                          <button
+                            style={{background: site?.primaryColor}}
+                            className={`${
+                              site?.buttonTheme === 'dark'
+                                ? 'text-gray-700'
+                                : 'text-white'
+                            } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none`}
+                          >
+                            Simple
+                          </button>
+                        </div>
+                        <div
+                          className={`${
+                            site?.buttonType === 'shadow'
+                              ? 'border-green-500 border-4 py-1 px-1'
+                              : 'border-gray-500 border-1 py-2 px-2'
+                          } rounded cursor-pointer my-4`}
+                          onClick={e => chooseButtonStyle(e, 'shadow')}
+                        >
+                          <button
+                            style={{background: site?.primaryColor}}
+                            className={`${
+                              site?.buttonTheme === 'dark'
+                                ? 'text-gray-700'
+                                : 'text-white'
+                            } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded shadow-lg focus:outline-none`}
+                          >
+                            Shadow
+                          </button>
+                        </div>
+                        <div
+                          className={`${
+                            site?.buttonType === 'round'
+                              ? 'border-green-500 border-4 py-1 px-1'
+                              : 'border-gray-500 border-1 py-2 px-2'
+                          } rounded cursor-pointer my-4`}
+                          onClick={e => chooseButtonStyle(e, 'round')}
+                        >
+                          <button
+                            style={{background: site?.primaryColor}}
+                            className={`${
+                              site?.buttonTheme === 'dark'
+                                ? 'text-gray-700'
+                                : 'text-white'
+                            } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full focus:outline-none`}
+                          >
+                            Round
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                  <label
-                    className="block text-gray-200 font-semibold mb-1 mt-2"
-                    htmlFor="inline-full-name"
+                  <h3
+                    className="block text-gray-500  font-bold text-xl mb-2 py-2"
+                    ref={heroRef}
                   >
-                    Button Style
-                  </label>
-                  <div className="flex flex-wrap justify-between bg-white py-4 px-2 rounded ">
-                    <div
-                      className={`${
-                        site?.buttonType === 'simple'
-                          ? 'border-green-500 border-4 py-1 px-3'
-                          : 'border-gray-500 border-1 py-2 px-4'
-                      } rounded cursor-pointer my-4`}
-                      onClick={e => chooseButtonStyle(e, 'simple')}
-                    >
-                      <button
-                        style={{background: site?.primaryColor}}
-                        className={`${
-                          site?.buttonTheme === 'dark'
-                            ? 'text-gray-700'
-                            : 'text-white'
-                        } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none`}
-                      >
-                        Simple
-                      </button>
-                    </div>
-                    <div
-                      className={`${
-                        site?.buttonType === 'shadow'
-                          ? 'border-green-500 border-4 py-1 px-3'
-                          : 'border-gray-500 border-1 py-2 px-4'
-                      } rounded cursor-pointer my-4`}
-                      onClick={e => chooseButtonStyle(e, 'shadow')}
-                    >
-                      <button
-                        style={{background: site?.primaryColor}}
-                        className={`${
-                          site?.buttonTheme === 'dark'
-                            ? 'text-gray-700'
-                            : 'text-white'
-                        } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded shadow-lg focus:outline-none`}
-                      >
-                        Shadow
-                      </button>
-                    </div>
-                    <div
-                      className={`${
-                        site?.buttonType === 'round'
-                          ? 'border-green-500 border-4 py-1 px-3'
-                          : 'border-gray-500 border-1 py-2 px-4'
-                      } rounded cursor-pointer my-4`}
-                      onClick={e => chooseButtonStyle(e, 'round')}
-                    >
-                      <button
-                        style={{background: site?.primaryColor}}
-                        className={`${
-                          site?.buttonTheme === 'dark'
-                            ? 'text-gray-700'
-                            : 'text-white'
-                        } bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full focus:outline-none`}
-                      >
-                        Round
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                <h3
-                  className="block text-gray-200 font-bold text-xl mb-2 py-2"
-                  ref={heroRef}
-                >
-                  Hero Area
-                </h3>
-                <div className="mb-4">
-                  <label
-                    className="block text-gray-200 font-semibold mb-1 mt-2"
-                    htmlFor="inline-full-name"
-                  >
-                    Hero Heading
-                  </label>
-                  <textarea
-                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                    id="inline-full-name"
-                    type="text"
-                    value={hero?.heading}
-                    placeholder="Hero Heading"
-                    name="heading"
-                    onChange={handleHero}
-                    rows="1"
-                  />
-                  <label
-                    className="block text-gray-200 font-semibold mb-1 mt-2"
-                    htmlFor="inline-full-name"
-                  >
-                    Hero Description
-                  </label>
-                  <textarea
-                    className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                    id="inline-full-name"
-                    type="text"
-                    value={hero?.description}
-                    placeholder="Hero Description"
-                    name="description"
-                    onChange={handleHero}
-                    rows="4"
-                  />
-                  <div className="flex flex-wrap items-start justify-between">
+                    Hero Area
+                  </h3>
+                  <div className="mb-4">
                     <label
-                      className="block text-gray-200 font-semibold mb-1 mt-2"
+                      className="block text-gray-500  font-semibold mb-1 mt-2"
                       htmlFor="inline-full-name"
                     >
-                      Button Text
+                      Hero Heading
+                    </label>
+                    <textarea
+                      className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                      id="inline-full-name"
+                      type="text"
+                      value={hero?.heading}
+                      placeholder="Hero Heading"
+                      name="heading"
+                      onChange={handleHero}
+                      rows="1"
+                    />
+                    <label
+                      className="block text-gray-500  font-semibold mb-1 mt-2"
+                      htmlFor="inline-full-name"
+                    >
+                      Hero Description
+                    </label>
+                    <textarea
+                      className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                      id="inline-full-name"
+                      type="text"
+                      value={hero?.description}
+                      placeholder="Hero Description"
+                      name="description"
+                      onChange={handleHero}
+                      rows="4"
+                    />
+                    <div className="flex flex-wrap items-start justify-between">
+                      <label
+                        className="block text-gray-500  font-semibold mb-1 mt-2"
+                        htmlFor="inline-full-name"
+                      >
+                        Button Text
+                      </label>
+                      <input
+                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                        id="inline-full-name"
+                        type="text"
+                        value={hero?.button}
+                        placeholder="Hero Button Text"
+                        name="button"
+                        onChange={handleHero}
+                      />
+                    </div>
+                    <label
+                      className="block text-gray-500  font-semibold mb-1 mt-2"
+                      htmlFor="inline-full-name"
+                    >
+                      Hero Image URL
                     </label>
                     <input
                       className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
                       id="inline-full-name"
                       type="text"
-                      value={hero?.button}
-                      placeholder="Hero Button Text"
-                      name="button"
+                      value={hero?.imageType === 'url' ? hero?.image : ''}
+                      placeholder="Hero Image URL"
+                      name="image"
                       onChange={handleHero}
                     />
-                  </div>
-                  <label
-                    className="block text-gray-200 font-semibold mb-1 mt-2"
-                    htmlFor="inline-full-name"
-                  >
-                    Hero Image URL
-                  </label>
-                  <input
-                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                    id="inline-full-name"
-                    type="text"
-                    value={hero?.imageType === 'url' ? hero?.image : ''}
-                    placeholder="Hero Image URL"
-                    name="image"
-                    onChange={handleHero}
-                  />
-                  <p className="text-gray-400 text-xs italic">
-                    Get{' '}
-                    <a
-                      href="https://undraw.co/illustrations"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-purple-400"
+                    <p className="text-gray-600 text-xs italic">
+                      Get{' '}
+                      <a
+                        href="https://undraw.co/illustrations"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-purple-600"
+                      >
+                        free illustrations
+                      </a>{' '}
+                      or{' '}
+                      <a
+                        href="https://unsplash.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-purple-600"
+                      >
+                        free images
+                      </a>
+                      .
+                    </p>
+                    <p
+                      className="cursor-pointer text-right text-xs font-bold text-purple-400 pb-2 mb-2"
+                      onClick={updateHeroImage}
                     >
-                      free illustrations
-                    </a>{' '}
-                    or{' '}
-                    <a
-                      href="https://unsplash.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-purple-400"
+                      Randomize illustration
+                    </p>
+                  </div>
+                  <h3
+                    className="block text-gray-500  font-bold text-xl mb-2 py-2"
+                    ref={featuresRef}
+                  >
+                    Features
+                  </h3>
+                  <div className="mb-4">
+                    <label
+                      className="block text-gray-500  font-semibold mb-1 mt-2"
+                      htmlFor="inline-full-name"
                     >
-                      free images
-                    </a>
-                    .
-                  </p>
-                  <p
-                    className="cursor-pointer text-right text-xs font-bold text-purple-400 pb-2 mb-2"
-                    onClick={updateHeroImage}
-                  >
-                    Randomize illustration
-                  </p>
-                </div>
-                <h3
-                  className="block text-gray-200 font-bold text-xl mb-2 py-2"
-                  ref={featuresRef}
-                >
-                  Features
-                </h3>
-                <div className="mb-4">
-                  <label
-                    className="block text-gray-200 font-semibold mb-1 mt-2"
-                    htmlFor="inline-full-name"
-                  >
-                    Features Title
-                  </label>
-                  <textarea
-                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                    id="inline-full-name"
-                    type="text"
-                    value={features?.heading}
-                    placeholder="Features Heading"
-                    name="heading"
-                    onChange={handleFeatureTitle}
-                    rows="1"
-                  />
-                  {features?.data?.map(feature => (
-                    <div key={feature.id}>
-                      <div className="flex justify-between mb-2 py-2">
-                        <h3 className="inline-block text-gray-200 font-bold text-md">
-                          Feature {feature?.id}
-                        </h3>
-                        <div className="relative">
-                          <button
-                            onClick={e => {
-                              e.preventDefault()
-                              if (activeDeleteModal !== feature?.id) {
-                                setActiveDeleteModal({
-                                  id: feature?.id,
-                                  section: 'features',
-                                  name: `Feature ${feature?.id}`,
-                                })
-                              } else {
-                                setActiveDeleteModal({})
-                              }
-                            }}
-                          >
-                            <TrashIcon />
-                          </button>
+                      Features Title
+                    </label>
+                    <textarea
+                      className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                      id="inline-full-name"
+                      type="text"
+                      value={features?.heading}
+                      placeholder="Features Heading"
+                      name="heading"
+                      onChange={handleFeatureTitle}
+                      rows="1"
+                    />
+                    {features?.data?.map(feature => (
+                      <div key={feature.id}>
+                        <div className="flex justify-between mb-2 py-2">
+                          <h3 className="inline-block text-gray-500  font-bold text-md">
+                            Feature {feature?.id}
+                          </h3>
+                          <div className="relative">
+                            <button
+                              onClick={e => {
+                                e.preventDefault()
+                                if (activeDeleteModal !== feature?.id) {
+                                  setActiveDeleteModal({
+                                    id: feature?.id,
+                                    section: 'features',
+                                    name: `Feature ${feature?.id}`,
+                                  })
+                                } else {
+                                  setActiveDeleteModal({})
+                                }
+                              }}
+                            >
+                              <TrashIcon />
+                            </button>
+                          </div>
                         </div>
-                      </div>
-                      <label
-                        className="block text-gray-200 font-semibold mb-1 mt-2"
-                        htmlFor="inline-full-name"
-                      >
-                        Feature {feature?.id} Heading
-                      </label>
-                      <textarea
-                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                        id="inline-full-name"
-                        type="text"
-                        value={feature?.heading}
-                        placeholder={`${feature?.id} Heading`}
-                        name="heading"
-                        onChange={e => handleFeature(e, feature?.id)}
-                        rows="1"
-                      />
-                      <label
-                        className="block text-gray-200 font-semibold mb-1 mt-2"
-                        htmlFor="inline-full-name"
-                      >
-                        Feature {feature?.id} Description
-                      </label>
-                      <textarea
-                        className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                        id="inline-full-name"
-                        type="text"
-                        value={feature?.description}
-                        onChange={e => handleFeature(e, feature?.id)}
-                        placeholder={`${feature?.id} Description`}
-                        name="description"
-                        rows="5"
-                      />
-                      <p className="text-gray-400 text-xs italic">
-                        Get{' '}
-                        <a
-                          href="https://undraw.co/illustrations"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-purple-400"
+                        <label
+                          className="block text-gray-500  font-semibold mb-1 mt-2"
+                          htmlFor="inline-full-name"
                         >
-                          free illustrations
-                        </a>{' '}
-                        or{' '}
-                        <a
-                          href="https://unsplash.com/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-purple-400"
+                          Feature {feature?.id} Heading
+                        </label>
+                        <textarea
+                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                          id="inline-full-name"
+                          type="text"
+                          value={feature?.heading}
+                          placeholder={`${feature?.id} Heading`}
+                          name="heading"
+                          onChange={e => handleFeature(e, feature?.id)}
+                          rows="1"
+                        />
+                        <label
+                          className="block text-gray-500  font-semibold mb-1 mt-2"
+                          htmlFor="inline-full-name"
                         >
-                          free images
-                        </a>
-                        .
-                      </p>
-                      <p
-                        className="cursor-pointer text-right text-xs font-bold text-purple-400 pb-2 mb-2"
-                        onClick={() => updateFeatureImage(feature.id)}
-                      >
-                        Randomize illustration
-                      </p>
-                    </div>
-                  ))}
-                  <div className="flex justify-center">
-                    <button onClick={e => addSection(e, 'features')}>
-                      <AddIcon />
-                    </button>
-                  </div>
-                </div>
-                <h3
-                  className="block text-gray-200 font-bold text-xl mb-2 py-2"
-                  ref={faqsRef}
-                >
-                  FAQs
-                </h3>
-                <div className="mb-4">
-                  <label
-                    className="block text-gray-200 font-semibold mb-1 mt-2"
-                    htmlFor="inline-full-name"
-                  >
-                    FAQs Title
-                  </label>
-                  <textarea
-                    className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                    id="inline-full-name"
-                    type="text"
-                    value={faqs?.heading}
-                    placeholder="FAQ Heading"
-                    name="heading"
-                    onChange={handleFaqTitle}
-                    rows="1"
-                  />
-                  {faqs?.data?.map(faq => (
-                    <div key={faq.id}>
-                      <div className="flex justify-between mb-2 py-2">
-                        <h3 className="inline-block text-gray-200 font-bold text-md">
-                          FAQ {faq?.id}
-                        </h3>
-                        <div className="relative">
-                          <button
-                            onClick={e => {
-                              e.preventDefault()
-                              if (activeDeleteModal !== faq?.id) {
-                                setActiveDeleteModal({
-                                  id: faq?.id,
-                                  section: 'faqs',
-                                  name: `FAQ ${faq?.id}`,
-                                })
-                              } else {
-                                setActiveDeleteModal({})
-                              }
-                            }}
+                          Feature {feature?.id} Description
+                        </label>
+                        <textarea
+                          className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                          id="inline-full-name"
+                          type="text"
+                          value={feature?.description}
+                          onChange={e => handleFeature(e, feature?.id)}
+                          placeholder={`${feature?.id} Description`}
+                          name="description"
+                          rows="5"
+                        />
+                        <p className="text-gray-600 text-xs italic">
+                          Get{' '}
+                          <a
+                            href="https://undraw.co/illustrations"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-purple-600"
                           >
-                            <TrashIcon />
-                          </button>
-                        </div>
+                            free illustrations
+                          </a>{' '}
+                          or{' '}
+                          <a
+                            href="https://unsplash.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-purple-600"
+                          >
+                            free images
+                          </a>
+                          .
+                        </p>
+                        <p
+                          className="cursor-pointer text-right text-xs font-bold text-purple-400 pb-2 mb-2"
+                          onClick={() => updateFeatureImage(feature.id)}
+                        >
+                          Randomize illustration
+                        </p>
                       </div>
-                      <label
-                        className="block text-gray-200 font-semibold mb-1 mt-2"
-                        htmlFor="inline-full-name"
-                      >
-                        FAQ {faq?.id} Question
-                      </label>
-                      <textarea
-                        className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                        id="inline-full-name"
-                        type="text"
-                        value={faq?.question}
-                        placeholder={`${faq?.id} Question`}
-                        name="question"
-                        onChange={e => handleFaq(e, faq?.id)}
-                        rows="1"
-                      />
-                      <label
-                        className="block text-gray-200 font-semibold mb-1 mt-2"
-                        htmlFor="inline-full-name"
-                      >
-                        FAQ {faq?.id} Answer
-                      </label>
-                      <textarea
-                        className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                        id="inline-full-name"
-                        type="text"
-                        value={faq?.answer}
-                        onChange={e => handleFaq(e, faq?.id)}
-                        placeholder={`${faq?.id} Answer`}
-                        name="answer"
-                        rows="3"
-                      />
+                    ))}
+                    <div className="flex justify-center">
+                      <button onClick={e => addSection(e, 'features')}>
+                        <AddIcon />
+                      </button>
                     </div>
-                  ))}
-                  <div className="flex justify-center">
-                    <button onClick={e => addSection(e, 'faqs')}>
-                      <AddIcon />
-                    </button>
                   </div>
-                </div>
-              </form>
+                  <h3
+                    className="block text-gray-500  font-bold text-xl mb-2 py-2"
+                    ref={faqsRef}
+                  >
+                    FAQs
+                  </h3>
+                  <div className="mb-4">
+                    <label
+                      className="block text-gray-500  font-semibold mb-1 mt-2"
+                      htmlFor="inline-full-name"
+                    >
+                      FAQs Title
+                    </label>
+                    <textarea
+                      className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                      id="inline-full-name"
+                      type="text"
+                      value={faqs?.heading}
+                      placeholder="FAQ Heading"
+                      name="heading"
+                      onChange={handleFaqTitle}
+                      rows="1"
+                    />
+                    {faqs?.data?.map(faq => (
+                      <div key={faq.id}>
+                        <div className="flex justify-between mb-2 py-2">
+                          <h3 className="inline-block text-gray-500  font-bold text-md">
+                            FAQ {faq?.id}
+                          </h3>
+                          <div className="relative">
+                            <button
+                              onClick={e => {
+                                e.preventDefault()
+                                if (activeDeleteModal !== faq?.id) {
+                                  setActiveDeleteModal({
+                                    id: faq?.id,
+                                    section: 'faqs',
+                                    name: `FAQ ${faq?.id}`,
+                                  })
+                                } else {
+                                  setActiveDeleteModal({})
+                                }
+                              }}
+                            >
+                              <TrashIcon />
+                            </button>
+                          </div>
+                        </div>
+                        <label
+                          className="block text-gray-500  font-semibold mb-1 mt-2"
+                          htmlFor="inline-full-name"
+                        >
+                          FAQ {faq?.id} Question
+                        </label>
+                        <textarea
+                          className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                          id="inline-full-name"
+                          type="text"
+                          value={faq?.question}
+                          placeholder={`${faq?.id} Question`}
+                          name="question"
+                          onChange={e => handleFaq(e, faq?.id)}
+                          rows="1"
+                        />
+                        <label
+                          className="block text-gray-500  font-semibold mb-1 mt-2"
+                          htmlFor="inline-full-name"
+                        >
+                          FAQ {faq?.id} Answer
+                        </label>
+                        <textarea
+                          className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+                          id="inline-full-name"
+                          type="text"
+                          value={faq?.answer}
+                          onChange={e => handleFaq(e, faq?.id)}
+                          placeholder={`${faq?.id} Answer`}
+                          name="answer"
+                          rows="3"
+                        />
+                      </div>
+                    ))}
+                    <div className="flex justify-center">
+                      <button onClick={e => addSection(e, 'faqs')}>
+                        <AddIcon />
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
