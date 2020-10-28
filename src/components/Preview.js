@@ -5,9 +5,9 @@ import template1 from './template1'
 export default function Preview({handleClick}) {
   const [templateData] = useContext(TemplateDataContext)
 
-  if (!templateData) return null
+  if (!templateData || !templateData.data) return null
 
-  const {site, hero, features, faqs, cta} = templateData
+  const {site, hero, features, faqs, cta} = templateData.data
 
   const css = `button {background: ${site?.primaryColor}};`
 
@@ -23,10 +23,14 @@ export default function Preview({handleClick}) {
                  button:hover {box-shadow: inset 0 0 0 99999px rgba(0,0,0,0.2);}`
   }
 
+  console.log('hero', hero)
+  // return <p>het</p>
+
   return (
     <>
       {site?.template === 'template-1' && <style>{template1}</style>}
       {site?.template === 'template-1' && <style>{css}</style>}
+      <title>{site?.title}</title>
       {buttonCss && <style>{buttonCss}</style>}
       <main className="container">
         <header id="header" onClick={e => handleClick(e, 'header')}>
@@ -120,7 +124,7 @@ export default function Preview({handleClick}) {
           onClick={e => handleClick(e, 'faqs')}
         >
           <div>
-            <h2>{faqs.heading}</h2>
+            <h2>{faqs?.heading}</h2>
             {faqs?.data &&
               faqs.data.map(faq => {
                 return (
