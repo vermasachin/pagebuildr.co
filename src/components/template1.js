@@ -47,6 +47,8 @@ button {
 
 img {
   max-width: 100%;
+  max-height: 100%;
+  max-height: 350px;
 }
 
 .container {
@@ -152,119 +154,7 @@ img {
 }
 
 /* Template */
-/*Hero */
-.hero {
-  align-items: center;
-}
 
-.hero .heading {
-  font-weight: 600;
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.hero .subheading {
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
-}
-
-.hero input,
-.hero button {
-  margin: 8px;
-}
-
-@media (min-width: 768px) {
-  .hero {
-    min-height: 75vh;
-  }
-}
-
-/* Features */
-
-.feature {
-  align-items: center;
-  display: flex;
-}
-
-/* Odd features must be reversed using flex */
-
-.features .heading {
-  font-size: 2.25rem;
-  margin-bottom: 4rem;
-}
-
-.feature .heading {
-  font-size: 1.875rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.feature .subheading {
-  font-size: 1.125rem;
-}
-
-.feature:nth-child(2n) {
-  flex-direction: column-reverse;
-}
-
-@media (min-width: 768px) {
-  .feature:nth-child(2n) {
-    flex-direction: row;
-  }
-}
-
-/* FAQs */
-
-.faqs {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.faqs > div {
-  max-width: 720px;
-}
-
-.faqs h2 {
-  font-size: 1.25rem;
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.faq {
-  margin-bottom: 1rem;
-}
-
-.faq .question {
-  font-weight: bold;
-}
-
-/* CTA */
-.cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.cta h2 {
-  font-size: 1.875rem;
-  margin-bottom: 1rem;
-}
-
-.cta input,
-.cta button {
-  margin: 8px;
-}
-
-.footer {
-  background-color: #4d4d4d;
-  padding: 3rem;
-}
-
-.footer p {
-  color: #ffffff;
-  text-align: center;
-}
 
 .built-on-pagebuildr {
   position: fixed !important;

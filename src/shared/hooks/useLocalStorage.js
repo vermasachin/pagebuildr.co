@@ -41,8 +41,6 @@ export default function useLocalStorage(key, initialValue) {
   const item = window.localStorage.getItem(key)
 
   const getLatestData = () => {
-    console.log('local', key)
-    console.log('local2', window.localStorage.getItem(key))
     return JSON.parse(window.localStorage.getItem(key)) || initialValue
   }
 

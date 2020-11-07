@@ -1,13 +1,23 @@
-import React, {useContext, useEffect} from 'react'
+import React, {useContext, useEffect, useRef, useState} from 'react'
 import {TemplateDataContext} from '../shared/context/TemplateDataContext'
+import Components from '../templates/Components'
 import template1 from './template1'
+import normalize from './normalize'
+
+const template1minified = template1?.replace(/\n/g, '')?.replace(/  /g, '')
+const normalizeminified = normalize?.replace(/\n/g, '')?.replace(/  /g, '')
 
 export default function Preview({handleClick}) {
   const [templateData] = useContext(TemplateDataContext)
+  if (!templateData) return null
 
-  if (!templateData || !templateData.data) return null
+  const styleRef = useRef()
 
-  const {site, hero, features, faqs, cta} = templateData.data
+  const site = templateData.find(section => section.name === 'site')
+  const hero = templateData.find(section => section.name === 'hero')
+  const features = templateData.find(section => section.name === 'features')
+  const faqs = templateData.find(section => section.name === 'faqs')
+  const cta = templateData.find(section => section.name === 'cta')
 
   const css = `button {background: ${site?.primaryColor}};`
 
@@ -23,8 +33,123 @@ export default function Preview({handleClick}) {
                  button:hover {box-shadow: inset 0 0 0 99999px rgba(0,0,0,0.2);}`
   }
 
-  console.log('hero', hero)
   // return <p>het</p>
+
+  return (
+    <>
+      <style>{normalizeminified}</style>
+      <style>{template1minified}</style>
+      <style>{css}</style>
+      {buttonCss && <style>{buttonCss}</style>}
+      <title>{site?.title}</title>
+
+      <main className="container">
+        <header id="header" onClick={e => handleClick(e, 'header')}>
+          <nav id="header-nav">
+            <a id="header-logo" className="header__logo" href="/">
+              {site?.siteName}
+            </a>
+          </nav>
+        </header>
+        {templateData?.map(sec => {
+          if (sec.name === 'hero') {
+            const secId = 'Hero1' || sec.id
+            const Component = Components[secId]
+            if (Component) {
+              return (
+                <>
+                  {Component?.css && <style>{Component.css}</style>}
+                  <Component
+                    handleClick={handleClick}
+                    site={site}
+                    hero={hero}
+                    key={secId}
+                  />
+                </>
+              )
+            }
+          }
+          if (sec.name === 'features') {
+            const secId = 'Feature1' || sec.id
+            const Component = Components[secId]
+            if (Component) {
+              return (
+                <>
+                  {Component?.css && <style>{Component.css}</style>}
+                  <Component
+                    handleClick={handleClick}
+                    site={site}
+                    features={features}
+                    key={secId}
+                  />
+                </>
+              )
+            }
+          }
+          if (sec.name === 'faqs') {
+            const secId = 'FAQ1' || sec.id
+            const Component = Components[secId]
+            if (Component) {
+              return (
+                <>
+                  {Component?.css && <style>{Component.css}</style>}
+                  <Component
+                    handleClick={handleClick}
+                    site={site}
+                    faqs={faqs}
+                    key={secId}
+                  />
+                </>
+              )
+            }
+          }
+          if (sec.name === 'cta') {
+            const secId = 'CTA1' || sec.id
+            const Component = Components[secId]
+            if (Component) {
+              return (
+                <>
+                  {Component?.css && <style>{Component.css}</style>}
+                  <Component
+                    handleClick={handleClick}
+                    site={site}
+                    cta={cta}
+                    key={secId}
+                  />
+                </>
+              )
+            }
+          }
+          if (sec.name === 'footer') {
+            const secId = 'Footer1' || sec.id
+            const Component = Components[secId]
+            if (Component) {
+              return (
+                <>
+                  {Component?.css && <style>{Component.css}</style>}
+                  <Component
+                    handleClick={handleClick}
+                    site={site}
+                    cta={cta}
+                    key={secId}
+                  />
+                </>
+              )
+            }
+          }
+        })}
+      </main>
+      {site?.free && (
+        <a
+          className="built-on-pagebuildr"
+          href="https://pagebuildr.co/?ref=footer_credit"
+          target="_blank"
+        >
+          Built on PageBuildr
+        </a>
+      )}
+    </>
+  )
 
   return (
     <>
@@ -36,43 +161,11 @@ export default function Preview({handleClick}) {
         <header id="header" onClick={e => handleClick(e, 'header')}>
           <nav id="header-nav">
             <a id="header-logo" className="header__logo" href="/">
-              {site?.name}
+              {site?.siteName}
             </a>
           </nav>
         </header>
-        <section
-          id="hero"
-          className="hero row"
-          onClick={e => handleClick(e, 'hero')}
-        >
-          <div className="col-half">
-            <h1 className="heading">{hero?.heading}</h1>
-            <p className="subheading">{hero?.description}</p>
-            <div className="email-capture d-flex">
-              <form>
-                <input
-                  type="email"
-                  placeholder="johndoe@example.com"
-                  required
-                />
-                <button
-                  type="submit"
-                  style={{
-                    color: site?.buttonTheme === 'dark' ? '#4a5568' : '#ffffff',
-                  }}
-                >
-                  {hero?.button}
-                </button>
-              </form>
-            </div>
-          </div>
-          <div className="col-half">
-            {hero?.imageType === 'unDraw' && (
-              <img src={`/static/images/undraw/${hero?.image}`} />
-            )}
-            {hero?.imageType === 'url' && <img src={hero?.image} />}
-          </div>
-        </section>
+        {Hero && <Hero handleClick={handleClick} site={site} hero={hero} />}
         <section
           id="features"
           className="features"
