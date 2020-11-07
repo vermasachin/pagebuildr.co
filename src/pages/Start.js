@@ -83,7 +83,7 @@ export default function Start() {
     //   }
     // })
   }
-  // console.log('appp1', appHtml)
+  console.log('appp1', appHtml)
 
   // Smooth scroll on the left editing panel to the respective input fields section, when a component in clicked
   const scrollToRef = ref =>
@@ -168,24 +168,24 @@ export default function Start() {
     setTemplateData(newData)
   }
 
-  const handleFaqs = (e, id) => {
-    setTemplateData({
-      ...templateData,
-      data: {
-        ...templateData.data,
-        faqs: {
-          ...templateData?.data?.faqs,
-          data: templateData?.data?.faqs?.data?.map(data => {
-            if (data.id === id) {
-              return {...data, [e.target.name]: e.target.value}
-            } else {
-              return data
-            }
-          }),
-        },
-      },
-    })
-  }
+  // const handleFaqs = (e, id) => {
+  //   setTemplateData({
+  //     ...templateData,
+  //     data: {
+  //       ...templateData.data,
+  //       faqs: {
+  //         ...templateData?.data?.faqs,
+  //         data: templateData?.data?.faqs?.data?.map(data => {
+  //           if (data.id === id) {
+  //             return {...data, [e.target.name]: e.target.value}
+  //           } else {
+  //             return data
+  //           }
+  //         }),
+  //       },
+  //     },
+  //   })
+  // }
 
   const handleFaq = (e, id) => {
     const newData = templateData?.map(sec => {
@@ -199,6 +199,21 @@ export default function Start() {
               return data
             }
           }),
+        }
+      } else {
+        return sec
+      }
+    })
+
+    setTemplateData(newData)
+  }
+
+  const handleCTA = e => {
+    const newData = templateData.map(sec => {
+      if (sec?.name === 'cta') {
+        return {
+          ...sec,
+          [e.target.name]: e.target.value,
         }
       } else {
         return sec
@@ -426,7 +441,7 @@ export default function Start() {
               <Template className="w-10 mb-4" />
               Site
             </button>
-            <button
+            {/* <button
               onClick={() => setActiveTab('sections')}
               className={`outline-none p-5 text-sm w-full flex flex-col items-center text-gray-400 hover:text-gray-100 ${
                 activeTab === 'sections' ? 'bg-gray-800' : 'bg-gray-900'
@@ -434,7 +449,7 @@ export default function Start() {
             >
               <Cube className="w-10 mb-4" />
               Search Components
-            </button>
+            </button> */}
             {/* <button
               onClick={() => setActiveTab('order')}
               className={`outline-none p-5 text-sm w-full flex flex-col items-center text-gray-400 hover:text-gray-100 ${
@@ -486,6 +501,7 @@ export default function Start() {
                       handleFeature={handleFeature}
                       updateFeatureImage={updateFeatureImage}
                       handleFaq={handleFaq}
+                      handleCTA={handleCTA}
                     />
                   </>
                 )}

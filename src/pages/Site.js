@@ -2,7 +2,7 @@ import React, {useState, useCallback, useContext} from 'react'
 import {DndProvider} from 'react-dnd'
 import update from 'immutability-helper'
 import {HTML5Backend} from 'react-dnd-html5-backend'
-import AddIcon from '../components/shared/icons/AddIcon'
+// import AddIcon from '../components/shared/icons/AddIcon'
 import TrashIcon from '../components/shared/icons/TrashIcon'
 import Card from './Card'
 import {TemplateDataContext} from '../shared/context/TemplateDataContext'
@@ -29,6 +29,7 @@ export default function Site({
   handleFeature,
   updateFeatureImage,
   handleFaq,
+  handleCTA,
 }) {
   const [templateData, setTemplateData] = useContext(TemplateDataContext)
 
@@ -39,6 +40,7 @@ export default function Site({
   const hero = templateData?.find(sec => sec?.name === 'hero')
   const features = templateData?.find(sec => sec?.name === 'features')
   const faqs = templateData?.find(sec => sec?.name === 'faqs')
+  const cta = templateData?.find(sec => sec?.name === 'cta')
 
   if (!activeSection) {
     return <Card handleSectionClick={id => setActiveSection(id)} />
@@ -239,11 +241,11 @@ export default function Site({
               </p>
             </div>
           ))}
-          <div className="flex justify-center">
+          {/* <div className="flex justify-center">
             <button onClick={e => addSection(e, 'features')}>
               <AddIcon />
             </button>
-          </div>
+          </div> */}
         </div>
       </>
     )
@@ -323,11 +325,11 @@ export default function Site({
               />
             </div>
           ))}
-          <div className="flex justify-center">
+          {/* <div className="flex justify-center">
             <button onClick={e => addSection(e, 'faqs')}>
               <AddIcon />
             </button>
-          </div>
+          </div> */}
         </div>
       </>
     )
@@ -337,7 +339,48 @@ export default function Site({
     return (
       <>
         <GoBackButton handleClick={() => setActiveSection(null)} />
-        <p>cta</p>
+        <h3
+          className="block text-gray-200  font-bold text-xl mb-2 py-2"
+          // ref={heroRef}
+        >
+          CTA
+        </h3>
+        <div className="mb-4 w-full">
+          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+            CTA Heading
+          </label>
+          <input
+            className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+            type="text"
+            value={cta?.heading}
+            placeholder="CTA Heading"
+            name="heading"
+            onChange={handleCTA}
+          />
+          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+            CTA Description
+          </label>
+          <textarea
+            className="resize-y appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+            type="text"
+            value={cta?.description}
+            placeholder="Hero Description"
+            name="description"
+            onChange={handleCTA}
+            rows="4"
+          />
+          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+            Button Text
+          </label>
+          <input
+            className="appearance-none border-2 border-gray-300 rounded w-full py-2 px-4 mb-2 text-gray-700 leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+            type="text"
+            value={cta?.button}
+            placeholder="Hero Button Text"
+            name="button"
+            onChange={handleCTA}
+          />
+        </div>
       </>
     )
   }

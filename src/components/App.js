@@ -1,10 +1,11 @@
-import React, {createContext, useContext} from 'react'
+import React, {createContext, useContext, useEffect} from 'react'
 import {Redirect, Switch} from 'react-router-dom'
 import regeneratorRuntime from 'regenerator-runtime'
 
 import routes from '../routes'
 import PublicRoute from './routes/PublicRoute'
 import {TemplateDataProvider} from '../shared/context/TemplateDataContext'
+import {common} from '../shared/api'
 
 export default function App() {
   const {publicRoutes} = routes
@@ -12,6 +13,15 @@ export default function App() {
   // const context = useContext(TemplateDataContext)
 
   // console.log('sss', context)
+
+  useEffect(() => {
+    checkUser()
+  }, [])
+
+  const checkUser = async () => {
+    const {me} = common
+    const {data} = await me()
+  }
 
   return (
     <TemplateDataProvider>

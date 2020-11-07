@@ -16,7 +16,10 @@ export default function Card({handleSectionClick}) {
   const [data, setTemplateData] = useContext(TemplateDataContext)
 
   const site = data?.filter(sec => sec.name === 'site')
-  const templateData = data?.filter(sec => sec.name !== 'site')
+  const footer = data?.filter(sec => sec.name === 'footer')
+  const templateData = data?.filter(
+    sec => sec.name !== 'site' && sec.name !== 'footer',
+  )
 
   const onDragEnd = result => {
     // dropped outside the list
@@ -30,7 +33,7 @@ export default function Card({handleSectionClick}) {
       result.destination.index,
     )
 
-    setTemplateData([...site, ...newTemplateData])
+    setTemplateData([...site, ...newTemplateData, ...footer])
   }
 
   return (
