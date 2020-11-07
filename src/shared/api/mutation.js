@@ -1,7 +1,6 @@
 import axios from 'axios'
 
 export default async function mutation({method, url, data}) {
-  console.log('213231321313213', data)
   try {
     const res = await axios({
       method,

@@ -1,7 +1,6 @@
 const path = require('path')
 const HTMLWebpackPlugin = require('html-webpack-plugin')
 const ReactRefreshPlugin = require('@pmmmwh/react-refresh-webpack-plugin')
-const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const CopyWebpackPlugin = require('copy-webpack-plugin')
 
 module.exports = env => {
@@ -31,7 +30,8 @@ module.exports = env => {
         },
         {
           test: /\.css$/i,
-          use: [MiniCssExtractPlugin.loader, 'css-loader'],
+          // use: [MiniCssExtractPlugin.loader, 'css-loader'],
+          use: ['style-loader', 'css-loader'],
         },
         {
           test: /\.(png|jpe?g|gif|svg)$/i,
@@ -46,11 +46,6 @@ module.exports = env => {
     plugins: [
       isDevelopment && new ReactRefreshPlugin(),
       new HTMLWebpackPlugin({
-        filename: 'app/index.html',
-        template: 'public/index.html',
-        chunks: ['main'],
-      }),
-      new HTMLWebpackPlugin({
         filename: '404/index.html',
         template: '404.html',
         chunks: ['404Entry'],
@@ -60,7 +55,12 @@ module.exports = env => {
         template: 'src/staticPages/home.html',
         chunks: ['indexEntry'],
       }),
-      new MiniCssExtractPlugin(),
+      new HTMLWebpackPlugin({
+        filename: 'app/index.html',
+        template: 'public/index.html',
+        chunks: ['main'],
+      }),
+      // new MiniCssExtractPlugin(),
       new CopyWebpackPlugin({
         patterns: [{from: 'public/static', to: 'static'}],
       }),
@@ -72,7 +72,7 @@ module.exports = env => {
       public: '192.168.1.11:5000',
       historyApiFallback: {
         index: '/404',
-        disableDotRule: true,
+        // disableDotRule: true,
       },
       disableHostCheck: true,
     },
