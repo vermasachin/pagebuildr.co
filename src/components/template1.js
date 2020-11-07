@@ -2,10 +2,9 @@ const template1 = `
 /*Framework*/
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: Poppins, sans-serif;
   color: #4d4d4d;
   background-color: #ffffff;
-  white-space: break-spaces;
 }
 
 h1,
