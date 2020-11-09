@@ -2,7 +2,7 @@ import axios from 'axios'
 
 export default async function query(url) {
   try {
-    const res = await axios.get(`http://localhost:3000/api${url}`)
+    const res = await axios.get(`/api${url}`)
 
     if (!res.data?.ok) throw new Error(res?.data?.error?.text)
 
