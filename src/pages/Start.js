@@ -23,6 +23,7 @@ import Settings from './Settings'
 import Sections from './Sections'
 import Site from './Site'
 import Card from './Card'
+import SignupModal from '../components/shared/SignupModal'
 
 export default function Start() {
   const [templateData, setTemplateData, getLatestData] = useContext(
@@ -31,6 +32,7 @@ export default function Start() {
   const [activeDeleteModal, setActiveDeleteModal] = useState({})
   const [activeTab, setActiveTab] = useState('site')
   const [activeSection, setActiveSection] = useState(null)
+  const [showSignupModal, setShowSignupModal] = useState(false)
 
   if (!templateData) return <p>Loading...</p>
 
@@ -340,32 +342,31 @@ export default function Start() {
   }
 
   const deleteSection = deleteData => {
+    console.log('deleteData', deleteData)
     if (deleteData?.section === 'features') {
-      setTemplateData({
-        ...templateData,
-        data: {
-          ...templateData?.data,
-          features: {
-            ...templateData?.data?.features,
-            data: templateData?.data?.features?.data?.filter(
-              data => data?.id !== deleteData?.id,
-            ),
-          },
-        },
+      const newData = templateData?.map(sec => {
+        if (sec?.name === 'features') {
+          return {
+            ...sec,
+            data: sec?.data?.filter(data => data?.id !== deleteData?.id),
+          }
+        }
+        return sec
       })
+
+      setTemplateData(newData)
     } else if (deleteData?.section === 'faqs') {
-      setTemplateData({
-        ...templateData,
-        data: {
-          ...templateData?.data,
-          faqs: {
-            ...templateData?.data?.faqs,
-            data: templateData?.data?.faqs?.data?.filter(
-              data => data?.id !== deleteData?.id,
-            ),
-          },
-        },
+      const newData = templateData?.map(sec => {
+        if (sec?.name === 'faqs') {
+          return {
+            ...sec,
+            data: sec?.data?.filter(data => data?.id !== deleteData?.id),
+          }
+        }
+        return sec
       })
+
+      setTemplateData(newData)
     }
     setActiveDeleteModal({})
   }
@@ -423,7 +424,9 @@ export default function Start() {
             PageBuildr.co
           </a>
           <div>
-            <button className="mx-3">Signup</button>
+            <button className="mx-3" onClick={() => setShowSignupModal(true)}>
+              Signup
+            </button>
             <button className="mx-3">Login</button>
           </div>
         </div>
@@ -526,6 +529,10 @@ export default function Start() {
         data={activeDeleteModal}
         deleteSection={() => deleteSection(activeDeleteModal)}
         onClose={() => setActiveDeleteModal({})}
+      />
+      <SignupModal
+        show={showSignupModal}
+        onClose={() => setShowSignupModal(false)}
       />
     </>
   )
