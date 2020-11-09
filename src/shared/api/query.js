@@ -4,9 +4,9 @@ export default async function query(url) {
   try {
     const res = await axios.get(`/api${url}`)
 
-    if (!res.data?.ok) throw new Error(res?.data?.error?.text)
+    if (!res.data) throw new Error(res?.error?.text)
 
-    return {data: res?.data?.data, total: res?.data?.total}
+    return {...res?.data, total: res?.total}
   } catch (error) {
     return {error: error.message}
   }
