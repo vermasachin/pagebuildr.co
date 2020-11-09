@@ -1,8 +1,12 @@
-import React, {useEffect, useRef} from 'react'
-import {auth} from '../shared/api'
+import React, {useEffect, useRef, useState} from 'react'
+import {auth} from '../shared/../../shared/api'
 import googleImage from '../../assets/btn_google_signin_light_normal_web@2x.png'
+import {useHistory} from 'react-router-dom'
 
 export default function SignupModal({show, onClose}) {
+  const [googleURL, setGoogleURL] = useState(null)
+  const history = useHistory()
+
   function useOutsideAlerter(ref) {
     useEffect(() => {
       /**
@@ -26,10 +30,16 @@ export default function SignupModal({show, onClose}) {
   const wrapperRef = useRef(null)
   useOutsideAlerter(wrapperRef)
 
-  useEffect(() => {
+  useEffect(async () => {
     const {getGoogleSigninURL} = auth
-  })
 
+    const {url} = await getGoogleSigninURL()
+    setGoogleURL(url)
+  }, [])
+
+  const handleGoogleClick = () => {
+    window.location = googleURL
+  }
   return (
     <div className={`${!show && 'hidden'} fixed z-10 inset-0 overflow-y-auto`}>
       <div className="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
@@ -66,6 +76,7 @@ export default function SignupModal({show, onClose}) {
           </div>
           <div className="bg-gray-50 px-4 py-3 mb-6 flex justify-center">
             <input
+              onClick={handleGoogleClick}
               type="image"
               src={googleImage}
               alt="Submit"
