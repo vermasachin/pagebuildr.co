@@ -1,5 +1,6 @@
 import {get, post} from './sendRequest'
 
-const getGoogleSigninURL = data => get({url: '/users/google/url'})
+const getGoogleSigninURL = () => get({url: '/users/google/url'})
+const logout = () => get({url: '/logout'})
 
-export default {getGoogleSigninURL}
+export default {getGoogleSigninURL, logout}

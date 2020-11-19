@@ -12,7 +12,7 @@ const style = {
 
 const GoBackButton = ({handleClick}) => (
   <button
-    className="self-start bg-white hover:bg-gray-200 font-bold py-1 px-4 rounded"
+    className="self-start bg-transparent hover:text-gray-700 font-bold py-1 px-0 rounded"
     onClick={handleClick}
   >
     {'< Go Back'}
@@ -53,13 +53,13 @@ export default function Site({
       <>
         <GoBackButton handleClick={() => setActiveSection(null)} />
         <h3
-          className="block text-gray-200  font-bold text-xl mb-2 py-2"
+          className="block text-gray-900  font-bold text-xl mb-2 py-2"
           // ref={heroRef}
         >
           Hero Area
         </h3>
         <div className="mb-4 w-full">
-          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+          <label className="block text-gray-900  font-semibold mb-1 mt-2">
             Hero Heading
           </label>
           <textarea
@@ -71,7 +71,7 @@ export default function Site({
             onChange={handleHero}
             rows="2"
           />
-          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+          <label className="block text-gray-900  font-semibold mb-1 mt-2">
             Hero Description
           </label>
           <textarea
@@ -84,7 +84,7 @@ export default function Site({
             rows="4"
           />
           <div className="flex flex-wrap items-start justify-between">
-            <label className="block text-gray-200  font-semibold mb-1 mt-2">
+            <label className="block text-gray-900  font-semibold mb-1 mt-2">
               Button Text
             </label>
             <input
@@ -96,7 +96,7 @@ export default function Site({
               onChange={handleHero}
             />
           </div>
-          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+          <label className="block text-gray-900  font-semibold mb-1 mt-2">
             Hero Image URL
           </label>
           <input
@@ -107,7 +107,7 @@ export default function Site({
             name="image"
             onChange={handleHero}
           />
-          <p className="text-gray-200 text-xs italic">
+          <p className="text-gray-900 text-xs italic">
             Get{' '}
             <a
               href="https://undraw.co/illustrations"
@@ -145,13 +145,13 @@ export default function Site({
         <GoBackButton handleClick={() => setActiveSection(null)} />
 
         <h3
-          className="block text-gray-200  font-bold text-xl mb-2 py-2"
+          className="block text-gray-900  font-bold text-xl mb-2 py-2"
           // ref={featuresRef}
         >
           Features
         </h3>
         <div className="mb-4 w-full">
-          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+          <label className="block text-gray-900  font-semibold mb-1 mt-2">
             Features Title
           </label>
           <textarea
@@ -166,7 +166,7 @@ export default function Site({
           {features?.data?.map(feature => (
             <div key={feature.id}>
               <div className="flex justify-between mb-2 py-2">
-                <h3 className="inline-block text-gray-200  font-bold text-md">
+                <h3 className="inline-block text-gray-900  font-bold text-md">
                   Feature {feature?.id}
                 </h3>
                 <div className="relative">
@@ -188,7 +188,7 @@ export default function Site({
                   </button>
                 </div>
               </div>
-              <label className="block text-gray-200  font-semibold mb-1 mt-2">
+              <label className="block text-gray-900  font-semibold mb-1 mt-2">
                 Feature {feature?.id} Heading
               </label>
               <textarea
@@ -200,7 +200,7 @@ export default function Site({
                 onChange={e => handleFeature(e, feature?.id)}
                 rows="1"
               />
-              <label className="block text-gray-200  font-semibold mb-1 mt-2">
+              <label className="block text-gray-900  font-semibold mb-1 mt-2">
                 Feature {feature?.id} Description
               </label>
               <textarea
@@ -212,7 +212,7 @@ export default function Site({
                 name="description"
                 rows="5"
               />
-              <p className="text-gray-200 text-xs italic">
+              <p className="text-gray-900 text-xs italic">
                 Get{' '}
                 <a
                   href="https://undraw.co/illustrations"
@@ -256,13 +256,13 @@ export default function Site({
       <>
         <GoBackButton handleClick={() => setActiveSection(null)} />
         <h3
-          className="block text-gray-200  font-bold text-xl mb-2 py-2"
+          className="block text-gray-900  font-bold text-xl mb-2 py-2"
           // ref={faqsRef}
         >
           FAQs
         </h3>
         <div className="mb-4 w-full">
-          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+          <label className="block text-gray-900  font-semibold mb-1 mt-2">
             FAQs Title
           </label>
           <textarea
@@ -277,7 +277,7 @@ export default function Site({
           {faqs?.data?.map(faq => (
             <div key={faq.id}>
               <div className="flex justify-between mb-2 py-2">
-                <h3 className="inline-block text-gray-200  font-bold text-md">
+                <h3 className="inline-block text-gray-900  font-bold text-md">
                   FAQ {faq?.id}
                 </h3>
                 <div className="relative">
@@ -299,7 +299,7 @@ export default function Site({
                   </button>
                 </div>
               </div>
-              <label className="block text-gray-200  font-semibold mb-1 mt-2">
+              <label className="block text-gray-900  font-semibold mb-1 mt-2">
                 FAQ {faq?.id} Question
               </label>
               <textarea
@@ -311,7 +311,7 @@ export default function Site({
                 onChange={e => handleFaq(e, faq?.id)}
                 rows="1"
               />
-              <label className="block text-gray-200  font-semibold mb-1 mt-2">
+              <label className="block text-gray-900  font-semibold mb-1 mt-2">
                 FAQ {faq?.id} Answer
               </label>
               <textarea
@@ -340,13 +340,13 @@ export default function Site({
       <>
         <GoBackButton handleClick={() => setActiveSection(null)} />
         <h3
-          className="block text-gray-200  font-bold text-xl mb-2 py-2"
+          className="block text-gray-900  font-bold text-xl mb-2 py-2"
           // ref={heroRef}
         >
           CTA
         </h3>
         <div className="mb-4 w-full">
-          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+          <label className="block text-gray-900  font-semibold mb-1 mt-2">
             CTA Heading
           </label>
           <input
@@ -357,7 +357,7 @@ export default function Site({
             name="heading"
             onChange={handleCTA}
           />
-          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+          <label className="block text-gray-900  font-semibold mb-1 mt-2">
             CTA Description
           </label>
           <textarea
@@ -369,7 +369,7 @@ export default function Site({
             onChange={handleCTA}
             rows="4"
           />
-          <label className="block text-gray-200  font-semibold mb-1 mt-2">
+          <label className="block text-gray-900  font-semibold mb-1 mt-2">
             Button Text
           </label>
           <input

@@ -2,11 +2,14 @@ import axios from 'axios'
 
 export default async function mutation({method, url, data}) {
   try {
-    const res = await axios({
-      method,
-      url: `http://192.168.1.11:3000/api${url}`,
-      data,
-    })
+    const res = await axios(
+      {
+        method,
+        url: `/api${url}`,
+        data,
+      },
+      {withCredentials: true},
+    )
     if (res?.error) throw new Error(res?.error)
 
     return {data: res?.data?.data, total: res?.data?.total}

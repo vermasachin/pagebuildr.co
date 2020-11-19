@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {auth} from '../shared/../../shared/api'
-import googleImage from '../../assets/btn_google_signin_light_normal_web@2x.png'
+import googleImage from '../../assets/btn_google_signin_dark_normal_web@2x.png'
 import {useHistory} from 'react-router-dom'
 
 export default function SignupModal({show, onClose}) {
@@ -30,12 +30,16 @@ export default function SignupModal({show, onClose}) {
   const wrapperRef = useRef(null)
   useOutsideAlerter(wrapperRef)
 
-  useEffect(async () => {
+  useEffect(() => {
+    setupGoogle()
+  }, [])
+
+  const setupGoogle = async () => {
     const {getGoogleSigninURL} = auth
 
     const {url} = await getGoogleSigninURL()
     setGoogleURL(url)
-  }, [])
+  }
 
   const handleGoogleClick = () => {
     window.location = googleURL
