@@ -66,12 +66,13 @@ module.exports = env => {
       }),
     ].filter(Boolean),
     devServer: {
+      contentBase: path.join(__dirname, 'dist'),
       hot: true,
       port: 5000,
       host: '0.0.0.0',
-      public: '192.168.1.11:5000',
+      public: 'https://staging.pagebuildr.co',
       historyApiFallback: {
-        index: '/404',
+        index: '/app/index.html',
         // disableDotRule: true,
       },
       disableHostCheck: true,

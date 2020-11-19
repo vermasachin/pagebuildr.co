@@ -37,6 +37,7 @@
   "dependencies": {
     "axios": "^0.20.0",
     "immutability-helper": "^3.1.1",
+    "lodash.isequal": "^4.5.0",
     "pure-react-carousel": "^1.27.6",
     "react": "^16.13.1",
     "react-beautiful-dnd": "^13.0.0",

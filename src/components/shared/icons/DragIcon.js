@@ -6,7 +6,7 @@ export default function DragIcon() {
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 369.6 482.52"
-        style={{width: 24, cursor: 'pointer'}}
+        style={{width: 24, cursor: 'grab'}}
       >
         <title>Re-arrange</title>
         <rect y="144" width="369.6" height="38.4" fill="#979797" />

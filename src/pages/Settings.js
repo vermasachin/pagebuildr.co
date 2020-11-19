@@ -9,12 +9,12 @@ export default function Settings({
   return (
     <>
       <div className="pt-6 pb-8 mb-4 w-full">
-        <h3 className="block text-gray-200  font-bold text-xl mb-2 py-2">
+        <h3 className="block text-gray-900 font-bold text-xl mb-2 py-2">
           Site Settings
         </h3>
         <div className="mb-4 w-full">
           <label
-            className="block text-gray-200  font-semibold mb-1 mt-2"
+            className="block text-gray-900 font-semibold mb-1 mt-2"
             htmlFor="inline-full-name"
           >
             Site Name
@@ -29,7 +29,7 @@ export default function Settings({
             onChange={handleSiteSettings}
           />
           <label
-            className="block text-gray-200  font-semibold mb-1 mt-2"
+            className="block text-gray-900 font-semibold mb-1 mt-2"
             htmlFor="inline-full-name"
           >
             Site Title (Meta Title)
@@ -45,7 +45,7 @@ export default function Settings({
             rows="1"
           />
           <label
-            className="block text-gray-200  font-semibold mb-1 mt-2"
+            className="block text-gray-900 font-semibold mb-1 mt-2"
             htmlFor="inline-full-name"
           >
             Site Description (Meta Description)
@@ -63,7 +63,7 @@ export default function Settings({
           <div className="flex flex-wrap items-start justify-between">
             <div>
               <label
-                className="block text-gray-200  font-semibold mb-1 mt-2"
+                className="block text-gray-900 font-semibold mb-1 mt-2"
                 htmlFor="inline-full-name"
               >
                 Main Color
@@ -81,7 +81,7 @@ export default function Settings({
             <div>
               <label
                 htmlFor="buttonLightToggle"
-                className="block text-gray-200  font-semibold mb-1 mt-2"
+                className="block text-gray-900 font-semibold mb-1 mt-2"
               >
                 Button Text Color
               </label>
@@ -99,13 +99,13 @@ export default function Settings({
                   className="toggle-label w-12 block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"
                 ></label>
               </div>
-              <label className="inline-block text-gray-200  font-semibold mx-2 my-1">
+              <label className="inline-block text-gray-900 font-semibold mx-2 my-1">
                 {site?.buttonTheme === 'light' ? 'Light' : 'Dark'}
               </label>
             </div>
           </div>
           <label
-            className="block text-gray-200  font-semibold mb-1 mt-2"
+            className="block text-gray-900 font-semibold mb-1 mt-2"
             htmlFor="inline-full-name"
           >
             Button Style

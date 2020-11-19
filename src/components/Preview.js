@@ -1,4 +1,4 @@
-import React, {useContext, useEffect, useRef, useState} from 'react'
+import React, {Fragment, useContext, useEffect, useRef, useState} from 'react'
 import {TemplateDataContext} from '../shared/context/TemplateDataContext'
 import Components from '../templates/Components'
 import template1 from './template1'
@@ -57,7 +57,7 @@ export default function Preview({handleClick}) {
             const Component = Components[secId]
             if (Component) {
               return (
-                <>
+                <Fragment key={secId}>
                   {Component?.css && <style>{Component.css}</style>}
                   <Component
                     handleClick={handleClick}
@@ -65,7 +65,7 @@ export default function Preview({handleClick}) {
                     hero={hero}
                     key={secId}
                   />
-                </>
+                </Fragment>
               )
             }
           }
@@ -74,7 +74,7 @@ export default function Preview({handleClick}) {
             const Component = Components[secId]
             if (Component) {
               return (
-                <>
+                <Fragment key={secId}>
                   {Component?.css && <style>{Component.css}</style>}
                   <Component
                     handleClick={handleClick}
@@ -82,7 +82,7 @@ export default function Preview({handleClick}) {
                     features={features}
                     key={secId}
                   />
-                </>
+                </Fragment>
               )
             }
           }
@@ -91,7 +91,7 @@ export default function Preview({handleClick}) {
             const Component = Components[secId]
             if (Component) {
               return (
-                <>
+                <Fragment key={secId}>
                   {Component?.css && <style>{Component.css}</style>}
                   <Component
                     handleClick={handleClick}
@@ -99,7 +99,7 @@ export default function Preview({handleClick}) {
                     faqs={faqs}
                     key={secId}
                   />
-                </>
+                </Fragment>
               )
             }
           }
@@ -108,7 +108,7 @@ export default function Preview({handleClick}) {
             const Component = Components[secId]
             if (Component) {
               return (
-                <>
+                <Fragment key={secId}>
                   {Component?.css && <style>{Component.css}</style>}
                   <Component
                     handleClick={handleClick}
@@ -116,7 +116,7 @@ export default function Preview({handleClick}) {
                     cta={cta}
                     key={secId}
                   />
-                </>
+                </Fragment>
               )
             }
           }
@@ -125,7 +125,7 @@ export default function Preview({handleClick}) {
             const Component = Components[secId]
             if (Component) {
               return (
-                <>
+                <Fragment key={secId}>
                   {Component?.css && <style>{Component.css}</style>}
                   <Component
                     handleClick={handleClick}
@@ -133,7 +133,7 @@ export default function Preview({handleClick}) {
                     cta={cta}
                     key={secId}
                   />
-                </>
+                </Fragment>
               )
             }
           }

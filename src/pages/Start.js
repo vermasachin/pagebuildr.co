@@ -1,4 +1,5 @@
 import React, {useContext, useEffect, useRef, useState} from 'react'
+import isEqual from 'lodash.isequal'
 import undraw from '../data/undraw'
 import {renderToString} from 'react-dom/server'
 import './start.css'
@@ -14,7 +15,7 @@ import ItemsOrder from '../components/shared/icons/ItemsOrder'
 import {data} from 'autoprefixer'
 import DeleteModal from '../components/shared/DeleteModal'
 import AddIcon from '../components/shared/icons/AddIcon'
-import {common} from '../shared/api'
+import {auth, site as sites, common} from '../shared/api'
 import useDebounce from '../shared/hooks/useDebounce'
 import Adjustments from '../components/shared/icons/Adjustments'
 import Cube from '../components/shared/icons/Cube'
@@ -25,16 +26,68 @@ import Site from './Site'
 import Card from './Card'
 import SignupModal from '../components/shared/SignupModal'
 
+import googleButton from '../assets/btn_google_signin_dark_normal_web@2x.png'
+import {useHistory, useParams} from 'react-router-dom'
+import {UserContext} from '../shared/context/UserContext'
+import ChevronDown from '../components/shared/icons/ChevronDown'
+
 export default function Start() {
   const [templateData, setTemplateData, getLatestData] = useContext(
     TemplateDataContext,
   )
+  const {siteId} = useParams()
+
   const [activeDeleteModal, setActiveDeleteModal] = useState({})
   const [activeTab, setActiveTab] = useState('site')
   const [activeSection, setActiveSection] = useState(null)
   const [showSignupModal, setShowSignupModal] = useState(false)
+  const [googleURL, setGoogleURL] = useState(null)
+  const [isPageLoading, setIsPageLoading] = useState(true)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  const [serverSiteData, setServerSiteData] = useState(null)
+  const [isTemplateTouched, setIsTemplateTouched] = useState(false)
 
-  if (!templateData) return <p>Loading...</p>
+  const history = useHistory()
+
+  const [user, setUser] = useContext(UserContext)
+
+  const loadSite = async id => {
+    const {getSite} = sites
+    const {data} = await getSite(id)
+
+    setServerSiteData(data?.data)
+  }
+
+  useEffect(() => {
+    const isTemplateTouched = !isEqual(templateData, serverSiteData)
+    console.log('isTemplateTouched', templateData, serverSiteData)
+    setIsTemplateTouched(isTemplateTouched)
+  })
+
+  useEffect(() => {
+    // loose check for mongoDB ID
+    if (siteId?.length === 24) {
+      loadSite(siteId)
+    }
+  }, [])
+
+  // console.log('sss', context)
+  useEffect(() => {
+    checkUser()
+  }, [])
+
+  const checkUser = async () => {
+    const {me} = common
+    const {data} = await me()
+
+    if (data) {
+      setUser(data)
+    } else {
+      setUser(null)
+    }
+    setIsPageLoading(false)
+  }
+  console.log('test', user)
 
   const hero = templateData?.find(sec => sec?.name === 'hero')
   const features = templateData?.find(sec => sec?.name === 'features')
@@ -85,7 +138,7 @@ export default function Start() {
     //   }
     // })
   }
-  console.log('appp1', appHtml)
+  // console.log('appp1', appHtml)
 
   // Smooth scroll on the left editing panel to the respective input fields section, when a component in clicked
   const scrollToRef = ref =>
@@ -416,37 +469,147 @@ export default function Start() {
   const featuresRef = useRef(null)
   const faqsRef = useRef(null)
 
+  useEffect(() => {
+    setupGoogle()
+  }, [])
+
+  const setupGoogle = async () => {
+    const {getGoogleSigninURL} = auth
+
+    const {url} = await getGoogleSigninURL()
+    setGoogleURL(url)
+  }
+
+  const handleGoogleClick = () => {
+    window.location = googleURL
+  }
+
+  const handleLogout = async () => {
+    const {logout} = auth
+    await logout()
+    await checkUser()
+  }
+
+  const handleSaveSite = async () => {
+    const {saveSite} = sites
+
+    const data = {
+      data: templateData,
+    }
+
+    if (siteId) {
+      data._id = siteId
+    }
+
+    await saveSite(data)
+    loadSite(siteId)
+  }
+
+  const handlePublishSite = async () => {
+    const {publishSite} = sites
+    await publishSite({id: siteId, html: appHtml})
+  }
+
+  if (!templateData || isPageLoading) return <p>Loading...</p>
+
   return (
     <>
-      <div className="sticky top-0 bg-green-500 z-10 text-white">
-        <div className="py-4 px-8 containser mx-auto flex justify-between">
+      <div className="sticky top-0 bg-gray-100 z-10 border-b">
+        <div className="pt-1 pb-2 px-8 mx-auto flex items-center justify-between">
           <a href="/" className="font-extrabold text-xl">
             PageBuildr.co
           </a>
-          <div>
-            <button className="mx-3" onClick={() => setShowSignupModal(true)}>
-              Signup
-            </button>
-            <button className="mx-3">Login</button>
-          </div>
+          {user ? (
+            <div className="flex items-center">
+              <div className="flex flex-col items-center mx-4 ">
+                <button
+                  onClick={handlePublishSite}
+                  className="bg-purple-500 px-4 py-1 text-white shadow-md rounded hover:shadow-lg"
+                >
+                  Publish Website
+                </button>
+                <button
+                  disabled={!isTemplateTouched}
+                  onClick={handleSaveSite}
+                  className={`bg-purple-500 px-4 py-1 text-white shadow-md rounded hover:shadow-lg ${
+                    !isTemplateTouched && 'opacity-50 cursor-not-allowed'
+                  } ${isTemplateTouched && 'shake-animate'}`}
+                >
+                  Save Website
+                </button>
+                {!isTemplateTouched && (
+                  <p className="text-xs">Site is saved!</p>
+                )}
+              </div>
+              <div className="relative">
+                <button
+                  className="relative z-10 block px-3 py-1"
+                  onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                >
+                  <div className="flex">
+                    {/* <img src={user.picture} alt="your image" className="w-12 h-auto rounded-full mr-4" /> */}
+                    <p className="text-sm text-gray-700 mr-2 font-semibold">
+                      {user.firstName} {user.lastName}
+                    </p>
+                    <ChevronDown />
+                  </div>
+                </button>
+
+                {isDropdownOpen && (
+                  <>
+                    <button
+                      onClick={() => setIsDropdownOpen(false)}
+                      tabIndex="-1"
+                      className="fixed inset-0 h-full w-full bg-black opacity-25 cursor-default"
+                    ></button>
+                    <div className="absolute right-0 mr-2 mt-1 py-2 shadow-xl w-48 bg-white rounded-lg">
+                      <a
+                        href="#"
+                        className="block py-2 px-4 text-gray-800 font-semibold hover:bg-indigo-500 hover:text-white"
+                      >
+                        Account Settings
+                      </a>
+                      <button
+                        onClick={handleLogout}
+                        className="w-full text-left block py-2 px-4 text-gray-800 font-semibold hover:bg-indigo-500 hover:text-white"
+                      >
+                        Sign out
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          ) : (
+            <input
+              onClick={handleGoogleClick}
+              type="image"
+              src={googleButton}
+              alt="Submit"
+              width="200"
+            ></input>
+          )}
         </div>
       </div>
       <div className="flex flex-wrap">
         {/* {isSaving && <p>Saving......</p>} */}
-        <div className="flex" style={{width: '32rem'}}>
-          <div className="bg-gray-900">
-            <button
+        <div
+          className="flex border border-t-0 shadow-lg"
+          style={{width: '28rem'}}
+        >
+          <div className="bg-gray-200">
+            <div
               onClick={() => setActiveTab('site')}
-              className={`outline-none p-5 text-sm w-full flex flex-col items-center text-gray-400 hover:text-gray-100 ${
-                activeTab === 'site' ? 'bg-gray-800' : 'bg-gray-900'
+              className={`cursor-pointer outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-900 hover:text-gray-600 ${
+                activeTab === 'site' ? 'bg-white' : 'bg-gray-200'
               }`}
             >
               <Template className="w-10 mb-4" />
               Site
-            </button>
+            </div>
             {/* <button
               onClick={() => setActiveTab('sections')}
-              className={`outline-none p-5 text-sm w-full flex flex-col items-center text-gray-400 hover:text-gray-100 ${
+              className={`outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-400 hover:text-white ${
                 activeTab === 'sections' ? 'bg-gray-800' : 'bg-gray-900'
               }`}
             >
@@ -455,25 +618,25 @@ export default function Start() {
             </button> */}
             {/* <button
               onClick={() => setActiveTab('order')}
-              className={`outline-none p-5 text-sm w-full flex flex-col items-center text-gray-400 hover:text-gray-100 ${
+              className={`outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-400 hover:text-white ${
                 activeTab === 'order' ? 'bg-gray-800' : 'bg-gray-900'
               }`}
             >
               <ItemsOrder className="w-10 mb-4" />
               Sections Order
             </button> */}
-            <button
+            <div
               onClick={() => setActiveTab('settings')}
-              className={`outline-none p-5 text-sm w-full flex flex-col items-center text-gray-400 hover:text-gray-100 ${
-                activeTab === 'settings' ? 'bg-gray-800' : 'bg-gray-900'
+              className={`cursor-pointer outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-900 hover:text-gray-600 ${
+                activeTab === 'settings' ? 'bg-white' : 'bg-gray-200'
               }`}
             >
               <Adjustments className="w-10 mb-4" />
               Settings
-            </button>
+            </div>
           </div>
-          <div className="bg-gray-800 w-full">
-            <div className="w-full rounded overflow-hidden p-6">
+          <div className="bg-white w-full">
+            <div className="w-full rounded overflow-hidden px-2 py-6">
               <div className="flex flex-col items-center">
                 {/* <h1 className="text-2xl text-gray-200 tracking-wide font-bold text-center">
                   Create your site
@@ -515,7 +678,7 @@ export default function Start() {
         </div>
         <div
           id="render"
-          className="sticky top-0 page-wrapper flex-grow bg-gray-300"
+          className="sticky top-0 page-wrapper flex-grow bg-gray-200"
         >
           <IFrame
             title="preview"

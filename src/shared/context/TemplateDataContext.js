@@ -195,21 +195,10 @@ const old = {
 }
 
 const TemplateDataProvider = ({children}) => {
-  // const initialValue = {
-  //   site: {
-  //     version: '0.0.1',
-  //     framework: 'bootstrap-4',
-  //   },
-  //   heroTitle: 'Hey this is your page!',
-  //   heroText: 'This is sample text.',
-  // }
-
   const [templateData, setTemplateData, getLatestData] = useLocalStorage(
     'temporarySite',
     initialValue,
   )
-
-  // const [templateData, setTemplateData] = useState(initialValue)
 
   return (
     <TemplateDataContext.Provider
