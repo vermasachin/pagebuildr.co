@@ -7,4 +7,9 @@ export default [
     component: React.lazy(() => import('../pages/Start')),
     layout: PublicLayout,
   },
+  {
+    path: '/404',
+    component: React.lazy(() => import('../pages/NotFound')),
+    layout: PublicLayout,
+  },
 ]

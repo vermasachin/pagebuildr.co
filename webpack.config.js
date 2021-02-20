@@ -45,11 +45,11 @@ module.exports = env => {
     },
     plugins: [
       isDevelopment && new ReactRefreshPlugin(),
-      new HTMLWebpackPlugin({
-        filename: '404/index.html',
-        template: '404.html',
-        chunks: ['404Entry'],
-      }),
+      // new HTMLWebpackPlugin({
+      //   filename: '404/index.html',
+      //   template: '404.html',
+      //   chunks: ['404Entry'],
+      // }),
       new HTMLWebpackPlugin({
         filename: 'index.html',
         template: 'src/staticPages/home.html',
