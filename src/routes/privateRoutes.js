@@ -7,4 +7,14 @@ export default [
     component: React.lazy(() => import('../pages/Start')),
     layout: PublicLayout,
   },
+  {
+    path: '/dashboard',
+    component: React.lazy(() => import('../pages/Dashboard')),
+    layout: PublicLayout,
+  },
+  {
+    path: '/settings',
+    component: React.lazy(() => import('../pages/Dashboard')),
+    layout: PublicLayout,
+  },
 ]

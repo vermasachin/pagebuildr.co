@@ -54,13 +54,13 @@ export default function Start() {
   const loadSite = async id => {
     const {getSite} = sites
     const {data} = await getSite(id)
-
+    console.log('jhere', data)
     setServerSiteData(data?.data)
   }
 
   useEffect(() => {
     const isTemplateTouched = !isEqual(templateData, serverSiteData)
-    console.log('isTemplateTouched', templateData, serverSiteData)
+    console.log('jhere', templateData, serverSiteData)
     setIsTemplateTouched(isTemplateTouched)
   })
 
@@ -87,7 +87,6 @@ export default function Start() {
     }
     setIsPageLoading(false)
   }
-  console.log('test', user)
 
   const hero = templateData?.find(sec => sec?.name === 'hero')
   const features = templateData?.find(sec => sec?.name === 'features')
@@ -122,6 +121,17 @@ export default function Start() {
   const appHtml = renderToString(
     <TemplateDataProvider>
       <html>
+        <>
+          <meta charSet="utf-8" />
+          <meta
+            name="viewport"
+            content="minimum-scale=1, initial-scale=1, width=device-width"
+          />
+          <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+          ></link>
+        </>
         <Preview />
       </html>
     </TemplateDataProvider>,
@@ -395,7 +405,6 @@ export default function Start() {
   }
 
   const deleteSection = deleteData => {
-    console.log('deleteData', deleteData)
     if (deleteData?.section === 'features') {
       const newData = templateData?.map(sec => {
         if (sec?.name === 'features') {
@@ -493,21 +502,26 @@ export default function Start() {
   const handleSaveSite = async () => {
     const {saveSite} = sites
 
-    const data = {
+    const dataToSend = {
       data: templateData,
     }
 
     if (siteId) {
-      data._id = siteId
+      dataToSend._id = siteId
     }
 
-    await saveSite(data)
-    loadSite(siteId)
+    const {data} = await saveSite(dataToSend)
+
+    if (data?._id) {
+      history.push(`/site/${data._id}`)
+    }
   }
 
   const handlePublishSite = async () => {
     const {publishSite} = sites
-    await publishSite({id: siteId, html: appHtml})
+    const {data} = await publishSite({id: siteId, html: appHtml})
+    console.log('puv', data)
+    alert(`Your site is live at https://${data?.subdomain}.vermasach.in`)
   }
 
   if (!templateData || isPageLoading) return <p>Loading...</p>
