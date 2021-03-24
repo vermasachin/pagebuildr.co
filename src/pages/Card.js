@@ -1,7 +1,7 @@
-import React, {useContext} from 'react'
-import {DragDropContext, Droppable, Draggable} from 'react-beautiful-dnd'
+import React, { useContext } from 'react'
+import { DragDropContext, Draggable, Droppable } from 'react-beautiful-dnd'
 import DragIcon from '../components/shared/icons/DragIcon'
-import {TemplateDataContext} from '../shared/context/TemplateDataContext'
+import { TemplateDataContext } from '../shared/context/TemplateDataContext'
 
 // a little function to help us with reordering the result
 const reorder = (list, startIndex, endIndex) => {
@@ -48,25 +48,45 @@ export default function Card({handleSectionClick}) {
                 snapshot.isDraggingOver ? 'bg-green-200' : 'bg-gray-200'
               }`}
             >
+              {/* TODO enable this when component library is done */}
+              {/* <div className="flex justify-center">
+              <button
+                onClick={() => alert(0)}
+                className="px-4 py-1 my-3 text-sm font-semibold text-gray-400 rounded bg-indigo-50 border border-indigo-300 border-dashed"
+              >
+                + Add Section
+              </button>
+            </div> */}
               {templateData?.map((sec, index, arr) => (
-                <Draggable key={sec.id} draggableId={sec.id} index={index}>
-                  {(provided, snapshot) => (
-                    <div
-                      onClick={() => handleSectionClick(sec.id)}
-                      ref={provided.innerRef}
-                      {...provided.draggableProps}
-                      className={`w-full font-bold rounded text-lg uppercase select-none text-gray-800 flex justify-between items-center p-6 ${
-                        snapshot.isDragging ? 'bg-gray-300' : 'bg-white'
-                      }
-                      ${index === arr.length - 1 ? 'mb-0' : 'mb-4'}`}
+                <div key={sec.id}>
+                  <Draggable draggableId={sec.id} index={index}>
+                    {(provided, snapshot) => (
+                      <div
+                        onClick={() => handleSectionClick(sec.id)}
+                        ref={provided.innerRef}
+                        {...provided.draggableProps}
+                        className={`w-full font-bold rounded text-lg uppercase select-none text-gray-800 flex justify-between items-center p-6 ${
+                          snapshot.isDragging ? 'bg-gray-300' : 'bg-white'
+                        }
+                     `}
+                      >
+                        {sec.name}
+                        <span {...provided.dragHandleProps} className="p-2">
+                          <DragIcon />
+                        </span>
+                      </div>
+                    )}
+                  </Draggable>
+                  {/* TODO enable this when component library is done */}
+                  {/* <div className="flex justify-center">
+                    <button
+                      onClick={() => alert(index + 1)}
+                      className="px-4 py-1 my-3 text-sm font-semibold text-gray-400 rounded bg-indigo-50 border border-indigo-300 border-dashed"
                     >
-                      {sec.name}
-                      <span {...provided.dragHandleProps} className="p-2">
-                        <DragIcon />
-                      </span>
-                    </div>
-                  )}
-                </Draggable>
+                      + Add Section
+                    </button>
+                  </div> */}
+                </div>
               ))}
               {provided.placeholder}
             </div>

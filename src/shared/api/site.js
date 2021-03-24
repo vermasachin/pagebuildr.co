@@ -1,5 +1,4 @@
-import {postcss} from 'autoprefixer'
-import {get, post, del} from './sendRequest'
+import { del, get, post } from './sendRequest'
 
 const saveSite = data => post({url: '/sites/site', data})
 const getSite = id => get({url: `/sites/site/${id}`})

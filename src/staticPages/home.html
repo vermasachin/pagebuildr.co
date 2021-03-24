@@ -3,394 +3,354 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="static/main.css" />
+    <link rel="stylesheet" href="static/style.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <title>PageBuildr.co</title>
   </head>
   <body>
-    <style>
-      /*Framework*/
-
-      body {
-        font-family: 'Poppins', sans-serif;
-        color: #4d4d4d;
-        background-color: #ffffff;
-        margin: 0;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4,
-      h5,
-      h6,
-      p {
-        margin: 0;
-      }
-
-      p {
-        line-height: 1.625;
-      }
-
-      section {
-        padding: 4rem 0;
-      }
-
-      .text-center {
-        text-align: center;
-      }
-
-      input {
-        border: 1px solid #e6e6e6;
-        border-radius: 4px;
-        padding: 10px 14px;
-      }
-
-      button {
-        cursor: pointer;
-        border: none;
-        color: white;
-        padding: 12px 24px;
-        border-radius: 4px;
-        font-weight: bold;
-      }
-
-      img {
-        max-width: 100%;
-      }
-
-      .container {
-        width: 100%;
-        padding-right: 15px;
-        padding-left: 15px;
-        margin-right: auto;
-        margin-left: auto;
-      }
-
-      .row {
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-wrap: wrap;
-        flex-wrap: wrap;
-        margin-right: -15px;
-        margin-left: -15px;
-        flex-direction: row;
-      }
-
-      .col {
-        -ms-flex-preferred-size: 0;
-        flex-basis: 100%;
-        -ms-flex-positive: 1;
-        flex-grow: 1;
-        padding: 36px;
-        max-width: 100%;
-      }
-
-      .p-0 {
-        padding: 0;
-      }
-
-      .col-half {
-        -ms-flex-preferred-size: 0;
-        flex-basis: 100%;
-        -ms-flex-positive: 1;
-        flex-grow: 1;
-        padding: 36px;
-        max-width: 100%;
-      }
-
-      @media (min-width: 576px) {
-        .container {
-          max-width: 540px;
-        }
-      }
-
-      @media (min-width: 768px) {
-        .container {
-          max-width: 720px;
-        }
-
-        .col-half {
-          max-width: 50%;
-          flex-basis: 0;
-          padding: 48px;
-        }
-      }
-
-      @media (min-width: 992px) {
-        .container {
-          max-width: 960px;
-        }
-      }
-
-      @media (min-width: 1200px) {
-        .container {
-          max-width: 1140px;
-        }
-      }
-
-      @media (min-width: 1600px) {
-        .container {
-          max-width: 1200px;
-        }
-      }
-      #header {
-        padding: 12px 0;
-      }
-
-      .header__logo {
-        font-weight: 600;
-        font-size: 26px;
-        text-decoration: none;
-        color: #4d4d4d;
-      }
-
-      .d-flex {
-        display: flex;
-      }
-
-      .justify-content-center {
-        justify-content: center;
-      }
-
-      .justify-content-between {
-        justify-content: space-between;
-      }
-
-      .align-items {
-        align-items: center;
-      }
-
-      /* Template */
-      /*Hero */
-      .hero {
-        align-items: center;
-      }
-
-      .hero .heading {
-        font-weight: 600;
-        font-size: 3rem;
-        margin-bottom: 1rem;
-      }
-
-      .hero .subheading {
-        font-size: 1.25rem;
-        margin-bottom: 2rem;
-      }
-
-      .hero input,
-      .hero button {
-        margin: 8px;
-      }
-
-      @media (min-width: 768px) {
-        .hero {
-          min-height: 75vh;
-        }
-      }
-
-      /* Features */
-
-      .feature {
-        align-items: center;
-        display: flex;
-      }
-
-      /* Odd features must be reversed using flex */
-
-      .features .heading {
-        font-size: 2.25rem;
-        margin-bottom: 4rem;
-      }
-
-      .feature .heading {
-        font-size: 1.875rem;
-        font-weight: 600;
-        margin-bottom: 1rem;
-      }
-
-      .feature .subheading {
-        font-size: 1.125rem;
-      }
-
-      .feature:nth-child(2n) {
-        flex-direction: column-reverse;
-      }
-
-      @media (min-width: 768px) {
-        .feature:nth-child(2n) {
-          flex-direction: row;
-        }
-      }
-
-      /* FAQs */
-
-      .faqs {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .faqs > div {
-        max-width: 720px;
-      }
-
-      .faqs h2 {
-        font-size: 1.25rem;
-        text-align: center;
-        margin-bottom: 2rem;
-      }
-
-      .faq {
-        margin-bottom: 1rem;
-      }
-
-      .faq .question {
-        font-weight: bold;
-      }
-
-      /* CTA */
-      .cta {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .cta h2 {
-        font-size: 1.875rem;
-        margin-bottom: 1rem;
-      }
-
-      .cta input,
-      .cta button {
-        margin: 8px;
-      }
-
-      .footer {
-        background-color: #4d4d4d;
-        padding: 3rem;
-      }
-
-      .footer p {
-        color: #ffffff;
-        text-align: center;
-      }
-
-      .built-on-pagebuildr {
-        position: fixed !important;
-        bottom: 12px !important;
-        right: 10px !important;
-        padding: 7px 10px !important;
-        border-radius: 4px !important;
-        z-index: 100000000000 !important;
-        color: white !important;
-        background-color: #8250e6 !important;
-        letter-spacing: 0.5px !important;
-        font-size: 14px !important;
-        text-decoration: none !important;
-        box-shadow: 0px 0px 18px 0 rgba(0, 0, 0, 0.33) !important;
-      }
-    </style>
-    <style>
-      button {
-        background: #9f7aea;
-      }</style
-    ><style>
-      button {
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-          0 4px 6px -2px rgba(0, 0, 0, 0.05);
-      }
-      button:hover {
-        box-shadow: 0 6px 12px rgba(50, 50, 92, 0.2),
-          0 4px 6px rgba(0, 0, 0, 0.1);
-      }
-    </style>
-    <main class="container">
-      <header id="header">
-        <nav id="header-nav">
-          <a id="header-logo" class="header__logo" href="/">PageBuildr</a>
+    <main class="container mx-auto px-4">
+      <header class="py-5 px-4">
+        <nav class="flex justify-between items-center">
+          <a
+            class="py-2.5 font-semibold text-2xl no-underline text-gray-700"
+            href="/"
+            >PageBuildr.co</a
+          >
+          <ul class="flex items-center">
+            <li>
+              <a class="py-2.5 px-3 mx-2 font-medium" href="#pricing"
+                >Pricing</a
+              >
+            </li>
+            <li>
+              <a class="py-2.5 px-3 mx-2 font-medium" href="#pricing">FAQs</a>
+            </li>
+            <li>
+              <a class="py-2.5 px-3 mx-2 font-medium" href="#pricing"
+                >Contact</a
+              >
+            </li>
+            <li>
+              <a
+                class="bg-purple-500 text-white py-2.5 px-6 ml-2 rounded-md font-medium"
+                href="#pricing"
+                >Sign in/Sign up</a
+              >
+            </li>
+          </ul>
         </nav>
       </header>
-      <section id="hero" class="hero row">
-        <div class="col-half">
-          <h1 class="heading">Landing page builder for your future projects</h1>
-          <p class="subheading">
-            Create beautiful landing pages without writing a single line of code
-            in minutes. Enter your email to be the first one to try.
-          </p>
-          <div class="email-capture d-flex">
-            <form
-              action="https://app.convertkit.com/forms/1755397/subscriptions"
-              method="post"
+      <section id="hero" class="py-16">
+        <div class="grid grid-cols-2 gap-24 items-center">
+          <div>
+            <h1
+              class="mb-6 text-5xl font-extrabold tracking-tight leading-tight"
             >
-              <input
-                type="email"
-                placeholder="johndoe@example.com"
-                required=""
-                name="email_address"
-              /><button type="submit" style="color: #ffffff">Submit</button>
-            </form>
-          </div>
-        </div>
-        <div class="col-half">
-          <img src="/static/images/undraw/file_analysis.svg" />
-        </div>
-      </section>
-      <section id="features" class="features">
-        <h2 class="heading text-center">Why PageBuildr?</h2>
-        <div class="feature row">
-          <div class="col-half">
-            <h2 class="heading">Think less do more</h2>
-            <p class="subheading">
-              Typical drag and drop builders are complicated to use and cause
-              decision fatigue. We offer pre-built templates which fit all of
-              your use cases. It&#x27;s as simple as pasting your content and
-              choosing the colors.
+              Build and launch your website in minutes
+            </h1>
+            <p class="mb-8 text-xl font-medium text-gray-500 leading-normal">
+              The easy way to create beautiful websites<br />
+              without writing a single line of code.
             </p>
+            <a
+              href="/site"
+              class="bg-purple-500 text-white py-4 px-6 rounded-md font-semibold tracking-wide"
+            >
+              Start Free! NO CC Required
+            </a>
           </div>
-          <div class="col-half">
-            <img src="/static/images/undraw/about_me.svg" />
-          </div>
-        </div>
-        <div class="feature row">
-          <div class="col-half">
-            <img src="/static/images/undraw/design_feedback.svg" />
-          </div>
-          <div class="col-half">
-            <h2 class="heading">Save time and cost</h2>
-            <p class="subheading">
-              Easily validate your idea or create marketing pages in minutes.
-              Our platform requires zero code and can be used to create multiple
-              pages quickly.
-            </p>
-          </div>
-        </div>
-        <div class="feature row">
-          <div class="col-half">
-            <h2 class="heading">Collect email &amp; other data</h2>
-            <p class="subheading">
-              Easily create forms to collect emails or any other type of data.
-              Create marketing landing pages to collect emails or sell products
-            </p>
-          </div>
-          <div class="col-half">
-            <img src="/static/images/undraw/content.svg" />
+          <div>
+            <img src="/static/hero-image.png" alt="hero image" />
           </div>
         </div>
       </section>
-      <section id="faqs" class="faqs">
+      <section id="features" class="py-16">
+        <!-- <h2 class="heading text-center">Why PageBuildr?</h2> -->
+        <div class="grid grid-col-1 md:grid-cols-2 gap-24">
+          <div class="flex">
+            <img
+              class="w-10 h-10 mr-4"
+              src="/static/star.svg"
+              alt="feature icon"
+            />
+            <div>
+              <h3 class="text-xl font-bold mb-4">Less decision fatigue</h3>
+              <p>
+                Drag and drop builders cause decision fatigue when deciding on
+                padding, font sizes, alignment etc. We reduce this by providing
+                pre-build drop-in components, which fits into all our designs
+                without having to make changes to individual component.
+              </p>
+            </div>
+          </div>
+          <div class="flex">
+            <img
+              class="w-10 h-10 mr-4"
+              src="/static/star.svg"
+              alt="feature icon"
+            />
+            <div>
+              <h3 class="text-xl font-bold mb-4">No code</h3>
+              <p>
+                It's as easy as filling a form, choosing your preferences and
+                ticking some checkboxes and your website will be live. No need
+                to worry about code, web-hosting or anything else. Everything is
+                included and is managed by us.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="pricing" class="py-16">
         <div>
-          <h2>FAQs</h2>
-          <div class="faq">
-            <p class="question">When will this launch?</p>
-            <p class="answer">
-              Very soon. Use the signup form below to be the first one to know.
-            </p>
+          <h2
+            class="text-center text-4xl font-extrabold tracking-tight leading-tight mb-16"
+          >
+            Pricing
+          </h2>
+          <div
+            class="grid grid-col-1 md:grid-cols-2 gap-16 items-start max-w-max mx-auto"
+          >
+            <div
+              class="w-96 rounded-lg flex flex-col justify-center border-s2 border-gray-50 p-6"
+            >
+              <h3 class="text-2xl font-medium mb-4">Free</h3>
+              <div class="flex items-center mb-4">
+                <span class="font-bold text-6xl mr-2">$0</span>
+                <span class="text-center text-gray-400">/ Month</span>
+              </div>
+              <p class="text-gray-400 font-medium mb-12">
+                Try the product before making a decision,
+                <span class="font-bold">no CC required</span>
+              </p>
+              <ul class="text-gray-600 mb-8">
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">1 Free site</p>
+                  </div>
+                </li>
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">Free HTTPS subdomain</p>
+                  </div>
+                </li>
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">PageBuildr branding</p>
+                  </div>
+                </li>
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">
+                      Free component Library
+                      <span class="text-xs text-purple-500">coming soon</span>
+                    </p>
+                  </div>
+                </li>
+              </ul>
+              <a
+                href="/site"
+                class="bg-purple-500 text-white py-3.5 px-6 text-lg rounded-md font-semibold tracking-wide text-center"
+              >
+                Create Website
+              </a>
+            </div>
+            <div
+              class="w-96 rounded-lg flex flex-col justify-center border-s2 border-gray-100 p-6"
+            >
+              <h3 class="text-2xl font-medium mb-4">
+                Basic <span class="text-xs text-purple-500">coming soon</span>
+              </h3>
+              <div class="flex items-center mb-4">
+                <span class="font-bold text-6xl mr-2">$19</span>
+                <span class="text-center text-gray-400">/ Month</span>
+              </div>
+              <p class="text-gray-400 font-medium mb-8">
+                Try the product before making a decision
+              </p>
+              <p class="text-purple-500 font-medium mb-6">
+                Everything in Free plan +
+              </p>
+              <ul class="text-gray-600 mb-8">
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">1 Free site</p>
+                  </div>
+                </li>
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">Custom domain with free SSL</p>
+                  </div>
+                </li>
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">No PageBuildr branding</p>
+                  </div>
+                </li>
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">Premium component library</p>
+                  </div>
+                </li>
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">Collect emails</p>
+                  </div>
+                </li>
+                <li class="mb-6">
+                  <div class="flex items-center">
+                    <svg
+                      class="text-gray-400 w-6 h-6 mr-5"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <p class="mb-0 font-medium">HTML export</p>
+                  </div>
+                </li>
+              </ul>
+              <button
+                class="border border-purple-300 text-purple-300 py-3.5 px-6 text-lg rounded-md font-semibold tracking-wide cursor-not-allowed"
+              >
+                Sign up
+              </button>
+            </div>
           </div>
-          <div class="faq">
-            <p class="question">How much will it cost?</p>
-            <p class="answer">
-              There will be a free version and the paid tier will start from
-              $9/month.
-            </p>
+        </div>
+      </section>
+      <section id="faqs" class="py-16">
+        <div class="flex justify-center">
+          <div>
+            <h2 class="text-center text-2xl font-bold mb-12">FAQs</h2>
+            <div class="mb-4">
+              <p class="font-bold mb-1">How much does it cost?</p>
+              <p>
+                Right now we only have a basic FREE plan, where you can create
+                only ONE site. Paid plans will come in the future and will have
+                more options like custom domains, email lists, blogs
+              </p>
+            </div>
           </div>
         </div>
       </section>

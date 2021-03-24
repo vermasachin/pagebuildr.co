@@ -14,7 +14,7 @@ export default [
   },
   {
     path: '/settings',
-    component: React.lazy(() => import('../pages/Dashboard')),
+    component: React.lazy(() => import('../pages/UserSettings')),
     layout: PublicLayout,
   },
 ]
