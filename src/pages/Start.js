@@ -1,35 +1,26 @@
-import React, {useContext, useEffect, useRef, useState} from 'react'
 import isEqual from 'lodash.isequal'
-import undraw from '../data/undraw'
-import {renderToString} from 'react-dom/server'
-import './start.css'
-import {
-  TemplateDataProvider,
-  TemplateDataContext,
-} from '../shared/context/TemplateDataContext'
-import Preview from '../components/Preview'
-import {IFrame} from '../components/IFrame'
-import ThreedotsHorizontal from '../components/shared/icons/ThreedotsHorizontal'
-import TrashIcon from '../components/shared/icons/TrashIcon'
-import ItemsOrder from '../components/shared/icons/ItemsOrder'
-import {data} from 'autoprefixer'
-import DeleteModal from '../components/shared/DeleteModal'
-import AddIcon from '../components/shared/icons/AddIcon'
-import {auth, site as sites, common} from '../shared/api'
-import useDebounce from '../shared/hooks/useDebounce'
-import Adjustments from '../components/shared/icons/Adjustments'
-import Cube from '../components/shared/icons/Cube'
-import Template from '../components/shared/icons/Template'
-import Settings from './Settings'
-import Sections from './Sections'
-import Site from './Site'
-import Card from './Card'
-import SignupModal from '../components/shared/SignupModal'
-
+import React, { useContext, useEffect, useRef, useState } from 'react'
+import { renderToString } from 'react-dom/server'
+import { useHistory, useParams } from 'react-router-dom'
 import googleButton from '../assets/btn_google_signin_dark_normal_web@2x.png'
-import {useHistory, useParams} from 'react-router-dom'
-import {UserContext} from '../shared/context/UserContext'
+import { IFrame } from '../components/IFrame'
+import Preview from '../components/Preview'
+import DeleteModal from '../components/shared/DeleteModal'
+import Adjustments from '../components/shared/icons/Adjustments'
 import ChevronDown from '../components/shared/icons/ChevronDown'
+import Template from '../components/shared/icons/Template'
+import SignupModal from '../components/shared/SignupModal'
+import undraw from '../data/undraw'
+import { auth, common, site as sites } from '../shared/api'
+import {
+  TemplateDataContext,
+  TemplateDataProvider
+} from '../shared/context/TemplateDataContext'
+import { UserContext } from '../shared/context/UserContext'
+import Sections from './Sections'
+import Settings from './Settings'
+import Site from './Site'
+import './start.css'
 
 export default function Start() {
   const [templateData, setTemplateData, getLatestData] = useContext(
@@ -54,13 +45,14 @@ export default function Start() {
   const loadSite = async id => {
     const {getSite} = sites
     const {data} = await getSite(id)
-    console.log('jhere', data)
-    setServerSiteData(data?.data)
+    setServerSiteData(data?.data?.data || data?.data) //FIX THIS
   }
 
   useEffect(() => {
     const isTemplateTouched = !isEqual(templateData, serverSiteData)
-    console.log('jhere', templateData, serverSiteData)
+    console.log('isTemplateTouched 1', isTemplateTouched)
+    console.log('isTemplateTouched 2', templateData)
+    console.log('isTemplateTouched 3', serverSiteData)
     setIsTemplateTouched(isTemplateTouched)
   })
 
@@ -521,7 +513,9 @@ export default function Start() {
     const {publishSite} = sites
     const {data} = await publishSite({id: siteId, html: appHtml})
     console.log('puv', data)
-    alert(`Your site is live at https://${data?.subdomain}.vermasach.in`)
+    alert(
+      `Your site is live at https://${data?.subdomain}.staging.pagebuildr.co`,
+    )
   }
 
   if (!templateData || isPageLoading) return <p>Loading...</p>
@@ -614,7 +608,7 @@ export default function Start() {
           <div className="bg-gray-200">
             <div
               onClick={() => setActiveTab('site')}
-              className={`cursor-pointer outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-900 hover:text-gray-600 ${
+              className={`text-center cursor-pointer outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-900 hover:text-gray-600 ${
                 activeTab === 'site' ? 'bg-white' : 'bg-gray-200'
               }`}
             >
@@ -630,6 +624,15 @@ export default function Start() {
               <Cube className="w-10 mb-4" />
               Search Components
             </button> */}
+            <div
+              onClick={() => setActiveTab('sections')}
+              className={`text-center cursor-pointer outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-900 hover:text-gray-600 ${
+                activeTab === 'sections' ? 'bg-white' : 'bg-gray-200'
+              }`}
+            >
+              <Adjustments className="w-10 mb-4" />
+              <span>Search Components</span>
+            </div>
             {/* <button
               onClick={() => setActiveTab('order')}
               className={`outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-400 hover:text-white ${
@@ -641,7 +644,7 @@ export default function Start() {
             </button> */}
             <div
               onClick={() => setActiveTab('settings')}
-              className={`cursor-pointer outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-900 hover:text-gray-600 ${
+              className={`text-center cursor-pointer outline-none px-3 py-4 text-sm w-full flex flex-col items-center text-gray-900 hover:text-gray-600 ${
                 activeTab === 'settings' ? 'bg-white' : 'bg-gray-200'
               }`}
             >

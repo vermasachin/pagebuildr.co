@@ -50,6 +50,9 @@ module.exports = env => {
       //   template: '404.html',
       //   chunks: ['404Entry'],
       // }),
+      new CopyWebpackPlugin({
+        patterns: [{from: 'src/staticPages', to: 'static'}],
+      }),
       new HTMLWebpackPlugin({
         filename: 'index.html',
         template: 'src/staticPages/home.html',
@@ -63,6 +66,9 @@ module.exports = env => {
       // new MiniCssExtractPlugin(),
       new CopyWebpackPlugin({
         patterns: [{from: 'public/static', to: 'static'}],
+      }),
+      new CopyWebpackPlugin({
+        patterns: [{from: 'public/icons', to: ''}],
       }),
     ].filter(Boolean),
     devServer: {

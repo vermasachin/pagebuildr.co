@@ -1,13 +1,10 @@
-import React, {useContext, useEffect, useState} from 'react'
-import {matchPath, NavLink, useHistory} from 'react-router-dom'
-import {format} from 'date-fns'
-import BarChart from '../components/shared/icons/BarChart'
-import Cog from '../components/shared/icons/Cog'
-import {auth, site} from '../shared/api'
-import {UserContext} from '../shared/context/UserContext'
-import ChevronDown from '../components/shared/icons/ChevronDown'
+import { format } from 'date-fns'
+import React, { useContext, useEffect, useState } from 'react'
+import { matchPath, useHistory } from 'react-router-dom'
+import DashboardSidebar from '../components/DashboardSideBar'
 import ThreedotsHorizontal from '../components/shared/icons/ThreedotsHorizontal'
-import LogoutIcon from '../components/shared/icons/LogoutIcon'
+import { auth, site } from '../shared/api'
+import { UserContext } from '../shared/context/UserContext'
 
 export default function Dashboard() {
   const [isPageLoading, setIsPageLoading] = useState(true)
@@ -53,48 +50,7 @@ export default function Dashboard() {
 
   return (
     <div className="flex flex-col md:flex-row">
-      <div className="bg-white border-sr fixed flex flex-col bottom-0 h-screen z-10 w-full md:w-80">
-        <div className="px-8 py-12 border-b border-gray-100">
-          <img
-            className="rounded-full w-20 border-gray-100 border-4 mb-6"
-            src={user.picture}
-            alt="your picture"
-          />
-          <p className="text-xl font-normal text-gray-700 select-none">
-            Welcome, {user.firstName} {user.lastName}
-          </p>
-        </div>
-        <NavLink
-          to="/dashboard"
-          activeClassName="text-purple-500 bg-purple-50 border-r-4 border-purple-500"
-          className="group flex items-center text-gray-400 px-6 py-8 cursor-pointer"
-        >
-          <BarChart className="w-8 mr-8 group-hover:text-purple-500 transition ease-in duration-150" />
-          <p className="font-medium text-lg group-hover:text-purple-500 transition ease-in duration-150">
-            Dashboard
-          </p>
-        </NavLink>
-        <NavLink
-          to="/settings"
-          activeClassName="text-purple-500 bg-purple-50 border-r-4 border-purple-500"
-          className="group flex items-center text-gray-400 px-6 py-8 cursor-pointer"
-        >
-          <Cog className="w-8 mr-8 group-hover:text-purple-500 transition ease-in duration-150" />
-          <p className="font-medium text-lg group-hover:text-purple-500 transition ease-in duration-150">
-            Settings
-          </p>
-        </NavLink>
-        <div className="flex-grow"></div>
-        <div className="px-6 py-8 ">
-          <button
-            className="flex items-center justify-center w-full text-gray-400"
-            onClick={handleLogout}
-          >
-            <LogoutIcon className="w-6 mr-2" />{' '}
-            <span className="font-medium text-lg">Logout</span>
-          </button>
-        </div>
-      </div>
+      <DashboardSidebar />
       <div className="main-content flex-1 bg-gray-100  pb-24 md:pb-5 min-h-screen">
         <div className="container mx-auto mt-20 mb-12">
           {liveSites?.length > 0 && (
@@ -106,6 +62,7 @@ export default function Dashboard() {
             {liveSites
               ?.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
               ?.map(site => {
+                console.log('siteee', site)
                 return (
                   <div
                     className="shadow-xl bg-white w-72 rounded-lg mx-6 mb-16"
@@ -119,7 +76,7 @@ export default function Dashboard() {
                     <div className="px-6 pt-4 mb-8">
                       <div className="flex justify-between items-center mb-8">
                         <a
-                          href={`https://${site?.subdomain}.vermasach.in`}
+                          href={`https://${site?.subdomain}.staging.pagebuildr.co`}
                           target="_blank"
                           className="text-center text-lg font-semibold underline text-gray-600"
                         >
@@ -146,14 +103,14 @@ export default function Dashboard() {
                     </div>
                     <div className="flex w-full justify-between border-t select-none">
                       <a
-                        href={`https://vermasach.in/site/${site?._id}`}
+                        href={`https://staging.pagebuildr.co/site/${site?._id}`}
                         target="_blank"
                         className="w-full text-center py-4 text-sm font-semibold text-gray-500"
                       >
                         Edit
                       </a>
                       <a
-                        href={'https://' + site?.subdomain + '.vermasach.in'}
+                        href={'https://' + site?.subdomain + '.staging.pagebuildr.co'}
                         target="_blank"
                         className="w-full text-center py-4 text-sm font-semibold text-gray-500 border-r border-l"
                       >
@@ -207,7 +164,7 @@ export default function Dashboard() {
                   </div>
                   <div className="flex w-full justify-between border-t">
                     <a
-                      href={`https://vermasach.in/site/${site?._id}`}
+                      href={`https://staging.pagebuildr.co/site/${site?._id}`}
                       target="_blank"
                       className="w-full text-center py-4 text-sm font-semibold text-gray-500 border-r"
                     >
