@@ -17,9 +17,11 @@
   <body>
     <main class="container mx-auto px-4">
       <header class="py-5 px-4">
-        <nav class="flex justify-between items-center">
+        <nav
+          class="flex flex-wrap justify-center md:justify-between items-center"
+        >
           <a
-            class="py-2.5 font-semibold text-2xl no-underline text-gray-700"
+            class="py-2.5 font-semibold text-2xl no-underline text-gray-700 mb-6 md:mb-0"
             href="/"
             >PageBuildr.co</a
           >
@@ -30,38 +32,33 @@
               >
             </li>
             <li>
-              <a class="py-2.5 px-3 mx-2 font-medium" href="#pricing">FAQs</a>
-            </li>
-            <li>
-              <a class="py-2.5 px-3 mx-2 font-medium" href="#pricing"
-                >Contact</a
-              >
+              <a class="py-2.5 px-3 mx-2 font-medium" href="#faqs">FAQs</a>
             </li>
             <li>
               <a
-                class="bg-purple-500 text-white py-2.5 px-6 ml-2 rounded-md font-medium"
-                href="#pricing"
-                >Sign in/Sign up</a
+                class="bg-purple-500 text-white py-2.5 px-6 ml-4 rounded-md font-medium"
+                href="/api/google"
+                >Log in</a
               >
             </li>
           </ul>
         </nav>
       </header>
       <section id="hero" class="py-16">
-        <div class="grid grid-cols-2 gap-24 items-center">
-          <div>
+        <div class="grid grid-col-1 md:grid-cols-2 gap-24 items-center">
+          <div class="flex flex-col">
             <h1
               class="mb-6 text-5xl font-extrabold tracking-tight leading-tight"
             >
               Build and launch your website in minutes
             </h1>
-            <p class="mb-8 text-xl font-medium text-gray-500 leading-normal">
+            <p class="mb-8 text-lg font-medium text-gray-500 leading-normal">
               The easy way to create beautiful websites<br />
               without writing a single line of code.
             </p>
             <a
               href="/site"
-              class="bg-purple-500 text-white py-4 px-6 rounded-md font-semibold tracking-wide"
+              class="bg-purple-500 text-lg text-white py-4 px-6 rounded-md font-semibold tracking-wide text-center max-w-full md:max-w-max"
             >
               Start Free! NO CC Required
             </a>
@@ -339,47 +336,38 @@
           </div>
         </div>
       </section>
-      <section id="faqs" class="py-16">
+      <section id="faqs" class="max-w-4xl mx-auto py-16">
         <div class="flex justify-center">
           <div>
-            <h2 class="text-center text-2xl font-bold mb-12">FAQs</h2>
-            <div class="mb-4">
-              <p class="font-bold mb-1">How much does it cost?</p>
-              <p>
+            <h2
+              class="text-center text-4xl font-extrabold tracking-tight leading-tight mb-16"
+            >
+              Pricing
+            </h2>
+            <div class="mb-6">
+              <p class="font-bold text-gray-700 mb-1">How much does it cost?</p>
+              <p class="text-gray-600">
                 Right now we only have a basic FREE plan, where you can create
                 only ONE site. Paid plans will come in the future and will have
-                more options like custom domains, email lists, blogs
+                more options like custom domains, email lists, blogs and much
+                more.
+              </p>
+            </div>
+            <div class="mb-6">
+              <p class="font-bold text-gray-700 mb-1">How much does it cost?</p>
+              <p class="text-gray-600">
+                Right now we only have a basic FREE plan, where you can create
+                only ONE site. Paid plans will come in the future and will have
+                more options like custom domains, email lists, blogs and much
+                more.
               </p>
             </div>
           </div>
         </div>
       </section>
-      <section id="cta" class="cta">
-        <h2>Be the first one to know!</h2>
-        <p>
-          Enter your email to be the first one to try and avail launch discount.
-        </p>
-        <form
-          action="https://app.convertkit.com/forms/1755397/subscriptions"
-          method="post"
-        >
-          <input
-            type="email"
-            placeholder="johndoe@example.com"
-            required=""
-            name="email_address"
-          /><button type="submit" style="color: #ffffff">Submit</button>
-        </form>
-      </section>
     </main>
-    <footer id="footer" class="footer">
-      <p>© 2020 All Rights Reserved</p>
+    <footer id="footer" class="text-center p-4">
+      <p>© 2021 All Rights Reserved</p>
     </footer>
-    <a
-      class="built-on-pagebuildr"
-      href="https://pagebuildr.co/?ref=footer_credit"
-      target="_blank"
-      >Built on PageBuildr</a
-    >
   </body>
 </html>
