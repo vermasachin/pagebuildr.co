@@ -50,9 +50,7 @@ export default function Start() {
 
   useEffect(() => {
     const isTemplateTouched = !isEqual(templateData, serverSiteData)
-    console.log('isTemplateTouched 1', isTemplateTouched)
-    console.log('isTemplateTouched 2', templateData)
-    console.log('isTemplateTouched 3', serverSiteData)
+
     setIsTemplateTouched(isTemplateTouched)
   })
 
@@ -63,7 +61,6 @@ export default function Start() {
     }
   }, [])
 
-  // console.log('sss', context)
   useEffect(() => {
     checkUser()
   }, [])
@@ -140,7 +137,6 @@ export default function Start() {
     //   }
     // })
   }
-  // console.log('appp1', appHtml)
 
   // Smooth scroll on the left editing panel to the respective input fields section, when a component in clicked
   const scrollToRef = ref =>
@@ -501,18 +497,18 @@ export default function Start() {
     if (siteId) {
       dataToSend._id = siteId
     }
-
+    console.log('dataToSend', dataToSend)
     const {data} = await saveSite(dataToSend)
 
     if (data?._id) {
       history.push(`/site/${data._id}`)
     }
+    await loadSite(data?._id)
   }
 
   const handlePublishSite = async () => {
     const {publishSite} = sites
     const {data} = await publishSite({id: siteId, html: appHtml})
-    console.log('puv', data)
     alert(
       `Your site is live at https://${data?.subdomain}.staging.pagebuildr.co`,
     )
@@ -529,26 +525,28 @@ export default function Start() {
           </a>
           {user ? (
             <div className="flex items-center">
-              <div className="flex flex-col items-center mx-4 ">
-                <button
-                  onClick={handlePublishSite}
-                  className="bg-purple-500 px-4 py-1 text-white shadow-md rounded hover:shadow-lg"
-                >
-                  Publish Website
-                </button>
-                <button
-                  disabled={!isTemplateTouched}
-                  onClick={handleSaveSite}
-                  className={`bg-purple-500 px-4 py-1 text-white shadow-md rounded hover:shadow-lg ${
-                    !isTemplateTouched && 'opacity-50 cursor-not-allowed'
-                  } ${isTemplateTouched && 'shake-animate'}`}
-                >
-                  Save Website
-                </button>
-                {!isTemplateTouched && (
+              <button
+                disabled={!isTemplateTouched}
+                onClick={handleSaveSite}
+                className={`border mx-4 px-4 py-1 rounded ${
+                  !isTemplateTouched &&
+                  'cursor-not-allowed border-gray-300 text-purple-300'
+                } ${
+                  isTemplateTouched &&
+                  'shake-animate border-purple-500 text-purple-500'
+                }`}
+              >
+                Save Website
+              </button>
+              {/* {!isTemplateTouched && (
                   <p className="text-xs">Site is saved!</p>
-                )}
-              </div>
+                )} */}
+              <button
+                onClick={handlePublishSite}
+                className="bg-purple-500 mx-4 px-4 py-1 text-white shadow-md rounded hover:shadow-lg"
+              >
+                Publish Website
+              </button>
               <div className="relative">
                 <button
                   className="relative z-10 block px-3 py-1"
@@ -562,7 +560,6 @@ export default function Start() {
                     <ChevronDown />
                   </div>
                 </button>
-
                 {isDropdownOpen && (
                   <>
                     <button
@@ -570,12 +567,12 @@ export default function Start() {
                       tabIndex="-1"
                       className="fixed inset-0 h-full w-full bg-black opacity-25 cursor-default"
                     ></button>
-                    <div className="absolute right-0 mr-2 mt-1 py-2 shadow-xl w-48 bg-white rounded-lg">
+                    <div className="absolute right-0 mt-2 py-2 shadow-xl w-48 bg-white rounded-md">
                       <a
-                        href="#"
+                        href="/dashboard"
                         className="block py-2 px-4 text-gray-800 font-semibold hover:bg-indigo-500 hover:text-white"
                       >
-                        Account Settings
+                        Dashboard
                       </a>
                       <button
                         onClick={handleLogout}

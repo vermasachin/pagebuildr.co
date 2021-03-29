@@ -18,15 +18,15 @@ export default function DashboardSidebar() {
   }
 
   return (
-    <div className="bg-white border-sr flex flex-col bottom-0 h-screen z-10 w-full md:w-80">
-      <div className="px-8 py-12 border-b border-gray-100">
+    <div className="sticky top-0 bg-white border-sr flex flex-col bottom-0 h-screen z-10 w-full md:w-80">
+      <div className="flex flex-col items-center px-8 py-12 border-b border-gray-100">
         <img
           className="rounded-full w-20 border-gray-100 border-4 mb-6"
           src={user.picture}
           alt="your picture"
         />
-        <p className="text-xl font-normal text-gray-700 select-none">
-          Welcome, {user.firstName} {user.lastName}
+        <p className="text-xl text-gray-500 select-none">
+          Hey {user.firstName} {user.lastName} !
         </p>
       </div>
       <NavLink

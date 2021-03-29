@@ -1,12 +1,10 @@
-import React, {createContext, useContext, useEffect, useState} from 'react'
-import {Redirect, Switch} from 'react-router-dom'
-import regeneratorRuntime from 'regenerator-runtime'
-
+import React, { useContext, useEffect, useState } from 'react'
+import { Redirect, Switch } from 'react-router-dom'
 import routes from '../routes'
+import { common } from '../shared/api'
+import { UserContext } from '../shared/context/UserContext'
 import PublicRoute from './routes/PublicRoute'
-import {TemplateDataProvider} from '../shared/context/TemplateDataContext'
-import {UserProvider, UserContext} from '../shared/context/UserContext'
-import {common} from '../shared/api'
+
 
 export default function App() {
   const [isPageLoading, setIsPageLoading] = useState(true)
@@ -31,11 +29,9 @@ export default function App() {
   const {publicRoutes, privateRoutes} = routes
   // const context = useContext(TemplateDataContext)
   if (isPageLoading) return <div>Loading...</div>
-  console.log('user', user)
   return (
     <Switch>
       {publicRoutes.map((route, i) => {
-        console.log('route', route)
         const {component, path, layout: Layout} = route
         return (
           <PublicRoute
@@ -48,7 +44,6 @@ export default function App() {
       })}
       {user &&
         privateRoutes.map((route, i) => {
-          console.log('route2', route)
           const {component, path, layout: Layout} = route
           return (
             <PublicRoute
