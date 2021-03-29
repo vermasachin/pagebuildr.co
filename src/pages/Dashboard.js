@@ -2,7 +2,6 @@ import { format } from 'date-fns'
 import React, { useContext, useEffect, useState } from 'react'
 import { matchPath, useHistory } from 'react-router-dom'
 import DashboardSidebar from '../components/DashboardSideBar'
-import ThreedotsHorizontal from '../components/shared/icons/ThreedotsHorizontal'
 import { auth, site } from '../shared/api'
 import { UserContext } from '../shared/context/UserContext'
 
@@ -48,6 +47,33 @@ export default function Dashboard() {
   const draftSites = sites?.filter(site => site?.status === 'draft')
   const liveSites = sites?.filter(site => site?.status === 'live')
 
+  if (!sites || sites.length < 1) {
+    return (
+      <div className="flex flex-col md:flex-row">
+        <DashboardSidebar />
+        <div className="main-content flex-1 bg-gray-100  pb-24 md:pb-5 min-h-screen">
+          <div className="container mx-auto mt-20 mb-12">
+            <div className="flex flex-col mx-auto shadow-md rounded-lg max-w-xl bg-white px-10 py-8 mx-6 my-8 text-center">
+              <h2 className="mb-6 text-4xl font-bold text-gray-700">
+                Create your first website
+              </h2>
+              <p className="mb-6 text-gray-500">
+                Get started and create your first website for FREE in minutes,
+                without writing a single line of code.
+              </p>
+              <a
+                className="w-52 mx-auto bg-purple-500 text-white py-2.5 px-6 rounded-md font-medium"
+                href="/site"
+              >
+                Create website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="flex flex-col md:flex-row">
       <DashboardSidebar />
@@ -62,39 +88,52 @@ export default function Dashboard() {
             {liveSites
               ?.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
               ?.map(site => {
-                console.log('siteee', site)
+                const siteDetails = site?.data?.find(
+                  sec => sec?.name === 'site',
+                )
+                const siteName = siteDetails?.siteName
+
                 return (
                   <div
                     className="shadow-xl bg-white w-72 rounded-lg mx-6 mb-16"
                     key={site?._id}
                   >
-                    <div className="flex justify-end items-centers">
+                    {/* <div className="flex justify-end items-centers">
                       <button className="py-1 px-3 cursor-pointer">
                         <ThreedotsHorizontal className="text-gray-400 text-sm w-6" />
                       </button>
-                    </div>
+                    </div> */}
                     <div className="px-6 pt-4 mb-8">
-                      <div className="flex justify-between items-center mb-8">
+                      <div className="flex flex-col mb-8">
+                        <div className="flex justify-between items-center mb-4">
+                          <a
+                            href={`https://${site?.subdomain}.staging.pagebuildr.co`}
+                            target="_blank"
+                            className="text-center text-lg font-semibold underline text-gray-600"
+                          >
+                            {siteName}
+                          </a>
+                          <p className="select-none bg-green-100 text-green-900 px-5 py-0.5 font-semibold rounded-full capitalize">
+                            {site?.status}
+                          </p>
+                        </div>
                         <a
                           href={`https://${site?.subdomain}.staging.pagebuildr.co`}
                           target="_blank"
-                          className="text-center text-lg font-semibold underline text-gray-600"
+                          className="text-sm text-gray-400"
                         >
-                          {site?.subdomain}
+                          {site?.subdomain}.staging.pagebuildr.co
                         </a>
-                        <p className="select-none bg-green-100 text-green-900 px-5 py-0.5 font-semibold rounded-full capitalize">
-                          {site?.status}
-                        </p>
                       </div>
                       <p className="text-xs text-gray-400">Last updated</p>
-                      <p className="text-xs font-semibold mb-4">
+                      <p className="text-xs font-semibold text-gray-600 mb-4">
                         {format(
                           new Date(site?.updatedAt),
                           'do MMM Y (hh:mm a)',
                         )}
                       </p>
                       <p className="text-xs text-gray-400">Created</p>
-                      <p className="text-xs font-semibold mb-4">
+                      <p className="text-xs font-semibold text-gray-600 mb-4">
                         {format(
                           new Date(site?.createdAt),
                           'do MMM Y (hh:mm a)',
@@ -110,7 +149,11 @@ export default function Dashboard() {
                         Edit
                       </a>
                       <a
-                        href={'https://' + site?.subdomain + '.staging.pagebuildr.co'}
+                        href={
+                          'https://' +
+                          site?.subdomain +
+                          '.staging.pagebuildr.co'
+                        }
                         target="_blank"
                         className="w-full text-center py-4 text-sm font-semibold text-gray-500 border-r border-l"
                       >
@@ -133,53 +176,79 @@ export default function Dashboard() {
             </h2>
           )}
           <div className="flex flex-wrap">
-            {draftSites?.map(site => {
-              return (
-                <div
-                  className="shadow-xl bg-white w-72 rounded-lg mx-6 mb-16"
-                  key={site?._id}
-                >
-                  <div className="flex justify-end items-centers">
+            {draftSites
+              ?.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+              ?.map(site => {
+                const siteDetails = site?.data?.find(
+                  sec => sec?.name === 'site',
+                )
+                const siteName = siteDetails?.siteName
+
+                return (
+                  <div
+                    className="shadow-xl bg-white w-72 rounded-lg mx-6 mb-16"
+                    key={site?._id}
+                  >
+                    {/* <div className="flex justify-end items-centers">
                     <button className="py-1 px-3 cursor-pointer">
                       <ThreedotsHorizontal className="text-gray-400 text-sm w-6" />
                     </button>
-                  </div>
-                  <div className="px-6 pt-4 mb-8">
-                    <div className="flex justify-between items-center mb-8">
-                      <p className="text-center text-lg font-semibold underline text-gray-600">
-                        {site?.subdomain}
+                  </div> */}
+                    <div className="px-6 pt-4 mb-8">
+                      <div className="flex flex-col mb-8">
+                        <div className="flex justify-between items-center mb-4">
+                          <a
+                            href={`https://${site?.subdomain}.staging.pagebuildr.co`}
+                            target="_blank"
+                            className="text-center text-lg font-semibold underline text-gray-600"
+                          >
+                            {siteName}
+                          </a>
+                          <p className="select-none bg-yellow-100 text-yellow-900 px-5 py-0.5 font-semibold rounded-full capitalize">
+                            {site?.status}
+                          </p>
+                        </div>
+                        <a
+                          href={`https://${site?.subdomain}.staging.pagebuildr.co`}
+                          target="_blank"
+                          className="text-sm text-gray-400"
+                        >
+                          {site?.subdomain}.staging.pagebuildr.co
+                        </a>
+                      </div>
+                      <p className="text-xs text-gray-400">Last updated</p>
+                      <p className="text-xs font-semibold text-gray-600 mb-4">
+                        {format(
+                          new Date(site?.updatedAt),
+                          'do MMM Y (hh:mm a)',
+                        )}
                       </p>
-                      <p className="select-none bg-yellow-100 text-yellow-900 px-5 py-0.5 font-semibold rounded-full capitalize">
-                        {site?.status}
+                      <p className="text-xs text-gray-400">Created</p>
+                      <p className="text-xs font-semibold text-gray-600 mb-4">
+                        {format(
+                          new Date(site?.createdAt),
+                          'do MMM Y (hh:mm a)',
+                        )}
                       </p>
                     </div>
-                    <p className="text-xs text-gray-400">Last updated</p>
-                    <p className="text-xs font-semibold mb-4">
-                      {format(new Date(site?.updatedAt), 'do MMM Y (hh:mm a)')}
-                    </p>
-                    <p className="text-xs text-gray-400">Created</p>
-                    <p className="text-xs font-semibold mb-4">
-                      {format(new Date(site?.createdAt), 'do MMM Y (hh:mm a)')}
-                    </p>
+                    <div className="flex w-full justify-between border-t">
+                      <a
+                        href={`https://staging.pagebuildr.co/site/${site?._id}`}
+                        target="_blank"
+                        className="w-full text-center py-4 text-sm font-semibold text-gray-500 border-r"
+                      >
+                        Edit
+                      </a>
+                      <button
+                        onClick={() => handleSiteDelete(site?._id)}
+                        className="w-full text-center py-4 text-sm font-semibold text-gray-500"
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex w-full justify-between border-t">
-                    <a
-                      href={`https://staging.pagebuildr.co/site/${site?._id}`}
-                      target="_blank"
-                      className="w-full text-center py-4 text-sm font-semibold text-gray-500 border-r"
-                    >
-                      Edit
-                    </a>
-                    <button
-                      onClick={() => handleSiteDelete(site?._id)}
-                      className="w-full text-center py-4 text-sm font-semibold text-gray-500"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              )
-            })}
+                )
+              })}
           </div>
         </div>
       </div>
