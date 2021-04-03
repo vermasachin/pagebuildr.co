@@ -1,11 +1,9 @@
-import React, {useState, useCallback, useContext} from 'react'
-import {DndProvider} from 'react-dnd'
-import update from 'immutability-helper'
-import {HTML5Backend} from 'react-dnd-html5-backend'
+import React, { useContext, useState } from 'react'
+import LoadingSpinner from '../components/LoadingSpinner'
 // import AddIcon from '../components/shared/icons/AddIcon'
 import TrashIcon from '../components/shared/icons/TrashIcon'
+import { TemplateDataContext } from '../shared/context/TemplateDataContext'
 import Card from './Card'
-import {TemplateDataContext} from '../shared/context/TemplateDataContext'
 const style = {
   width: '100%',
 }
@@ -33,7 +31,7 @@ export default function Site({
 }) {
   const [templateData, setTemplateData] = useContext(TemplateDataContext)
 
-  if (!templateData) return <p>Loading...</p>
+  if (!templateData) return <LoadingSpinner />
 
   const [activeSection, setActiveSection] = useState(null)
 

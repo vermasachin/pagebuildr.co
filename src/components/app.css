@@ -1,0 +1,13 @@
+.loading-spinner {
+  border-top-color: #999 !important;
+  animation: spinner 1.5s linear infinite;
+}
+
+@keyframes spinner {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

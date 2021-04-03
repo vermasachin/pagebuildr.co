@@ -3,8 +3,9 @@ import { Redirect, Switch } from 'react-router-dom'
 import routes from '../routes'
 import { common } from '../shared/api'
 import { UserContext } from '../shared/context/UserContext'
+import './app.css'
+import LoadingSpinner from './LoadingSpinner'
 import PublicRoute from './routes/PublicRoute'
-
 
 export default function App() {
   const [isPageLoading, setIsPageLoading] = useState(true)
@@ -28,7 +29,7 @@ export default function App() {
 
   const {publicRoutes, privateRoutes} = routes
   // const context = useContext(TemplateDataContext)
-  if (isPageLoading) return <div>Loading...</div>
+  if (isPageLoading) return <LoadingSpinner />
   return (
     <Switch>
       {publicRoutes.map((route, i) => {
