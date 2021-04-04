@@ -55,7 +55,7 @@ module.exports = env => {
       }),
       new HTMLWebpackPlugin({
         filename: 'index.html',
-        template: 'src/staticPages/home.html',
+        template: 'src/staticPages/home/home.html',
         chunks: ['indexEntry'],
       }),
       new HTMLWebpackPlugin({
